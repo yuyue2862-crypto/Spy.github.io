@@ -1,0 +1,1730 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>世界区域“找卧底”｜七年级下册区域地理复习</title>
+  <style>
+    :root {
+      --ink: #102b52;
+      --muted: #586b87;
+      --paper: #fffdf7;
+      --navy: #052b68;
+      --blue: #1478ff;
+      --blue-bright: #21a2f2;
+      --blue-deep: #0a419f;
+      --yellow: #ffda4d;
+      --mint: #2ed7a7;
+      --coral: #ff6259;
+      --line: rgba(19, 67, 135, .14);
+      --shadow: 0 26px 70px rgba(2, 27, 72, .28);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-size: 17px;
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: #fff;
+      background-attachment: fixed;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .52;
+      background-image:
+        linear-gradient(rgba(20,120,255,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(20,120,255,.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(to bottom, #000, transparent 78%);
+    }
+
+    button { font: inherit; }
+    .app { width: min(1320px, calc(100% - 28px)); margin: 0 auto; padding: 8px 0 12px; }
+
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 8px; color: var(--navy); }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 900; letter-spacing: .02em; }
+    .brand-mark {
+      display: inline-grid; place-items: center;
+      width: auto; height: auto; color: var(--navy); font-size: 38px; line-height: 1;
+      background: transparent; border-radius: 0; box-shadow: none;
+    }
+    .brand small { display: block; color: #607391; font-size: 15px; font-weight: 650; margin-top: 3px; }
+    .header-tools { display: flex; align-items: center; gap: 12px; }
+    .sound-toggle {
+      min-width: 96px; padding: 9px 12px; color: #0a419f; background: #eef5ff;
+      border: 1px solid #c9dcf8; border-radius: 13px; cursor: pointer; font-size: 13px; font-weight: 850;
+      box-shadow: 0 7px 18px rgba(8,55,125,.1); transition: transform .15s, background .15s, border-color .15s;
+    }
+    .sound-toggle:hover { transform: translateY(-2px); border-color: #82baff; background: #e1efff; }
+    .sound-toggle[aria-pressed="false"] { color: #607391; background: #f2f4f7; border-color: #d8dee8; }
+    .sound-toggle:focus-visible { outline: 3px solid rgba(20,120,255,.26); outline-offset: 2px; }
+    .scoreboard { display: flex; gap: 9px; }
+    .stat { background: #eef5ff; border: 1px solid #c9dcf8; border-radius: 14px; padding: 9px 14px; box-shadow: 0 8px 20px rgba(8,55,125,.1); }
+    .stat span { display: block; color: #607391; font-size: 12px; }
+    .stat strong { font-size: 20px; }
+
+    main { position: relative; background: #f4f8ff; border: 1px solid rgba(255,255,255,.72); border-radius: 30px; box-shadow: var(--shadow); overflow: hidden; }
+    main::after { content: ""; position: absolute; right: -60px; top: -80px; width: 260px; height: 260px; border: 36px solid rgba(20,120,255,.08); border-radius: 50%; pointer-events: none; }
+
+    .hero { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 30px; padding: 38px 44px 26px; }
+    .eyebrow { color: var(--blue); font-weight: 800; font-size: 14px; letter-spacing: .16em; }
+    h1 { margin: 7px 0 7px; font-size: clamp(30px, 4.4vw, 54px); line-height: 1.05; letter-spacing: -.05em; }
+    .hero p { margin: 0; color: var(--muted); font-size: 17px; }
+    .round-badge { position: relative; z-index: 1; padding: 13px 19px; color: #052b68; background: #f3c83f; border: 3px solid #ffe88a; border-radius: 16px 16px 4px 16px; font-size: 18px; font-weight: 950; text-shadow: none; box-shadow: 0 7px 0 #c7900b, 0 14px 24px rgba(0,20,55,.25); transform: rotate(2deg); }
+    .play-side { position: relative; z-index: 2; display: grid; justify-items: end; gap: 12px; }
+    .play-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+    .play-nav-btn {
+      padding: 8px 11px; border: 1px solid rgba(255,255,255,.34); border-radius: 10px;
+      color: white; background: rgba(2,30,74,.62); cursor: pointer; font-size: 13px; font-weight: 850;
+      box-shadow: 0 6px 16px rgba(0,18,52,.22); transition: background .16s, border-color .16s, transform .16s;
+    }
+    .play-nav-btn:hover { transform: translateY(-2px); border-color: var(--yellow); background: rgba(10,76,163,.95); }
+    .play-nav-btn:focus-visible { outline: 3px solid rgba(255,218,77,.52); outline-offset: 2px; }
+    .round-tools { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; }
+    .timer-badge { min-width: 92px; padding: 10px 14px; border: 2px solid #c7dcff; border-radius: 14px; color: var(--blue); background: #eef5ff; text-align: center; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .timer-badge.urgent { color: #7a4600; border-color: #ffbd22; background: #ffe57f; animation: pulse 1.2s ease infinite; }
+    .timer-badge.critical { color: white; border-color: #ff874f; background: #ff6b3d; animation: pulse .55s ease infinite; }
+
+    .progress { height: 7px; margin: 0 38px; background: #e8edf5; border-radius: 99px; overflow: hidden; }
+    .progress > i { display: block; width: 10%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--blue), var(--mint)); transition: width .35s ease; }
+
+    #playView { position: relative; isolation: isolate; overflow: hidden; color: white; background: linear-gradient(145deg, #062b63 0%, #073b82 54%, #0a4ca3 100%); }
+    #playView::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .08;
+      background: url("assets/world-map.png") center 30% / cover no-repeat;
+      filter: saturate(.65) contrast(1.08) brightness(.85);
+    }
+    #playView .hero { color: white; background: linear-gradient(180deg, rgba(1,25,62,.46), rgba(1,25,62,.12)); }
+    #playView .hero .eyebrow { color: #8bdcff; }
+    #playView .hero p { color: rgba(255,255,255,.76); }
+    #playView .timer-badge { color: #073b82; border-color: #ffdf61; background: #fff5c2; box-shadow: 0 7px 18px rgba(0,20,55,.26); }
+    #playView .progress { background: rgba(1,21,53,.58); border: 1px solid rgba(255,255,255,.13); }
+    #playView .progress > i { background: linear-gradient(90deg, #ffda4d, #2ed7a7); box-shadow: 0 0 14px rgba(255,218,77,.48); }
+    .game { padding: 32px 44px 44px; background: linear-gradient(180deg, rgba(2,27,68,.2), rgba(1,25,62,.52)); }
+    .prompt { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 17px; }
+    .prompt strong { color: white; font-size: 20px; }
+    .prompt span { color: rgba(255,255,255,.76); font-size: 15px; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .clue {
+      position: relative; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+      min-height: 225px; padding: 22px; border: 3px solid #82baff; border-top: 7px solid #4ea1ff; border-radius: 21px;
+      background: #fff9e8; color: #102b52; text-align: left; cursor: pointer; overflow: hidden;
+      box-shadow: 0 10px 0 rgba(0,17,51,.32), 0 22px 40px rgba(0,13,42,.34);
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .clue:hover { transform: translateY(-8px); border-color: #ffdc56; background: #fffdf4; box-shadow: 0 12px 0 rgba(0,17,51,.38), 0 28px 48px rgba(0,12,39,.46); }
+    .clue:focus-visible { outline: 4px solid rgba(255,218,77,.62); outline-offset: 3px; }
+    .clue.selected { transform: translateY(-6px); border-color: #ffda4d; background: #fff4bf; box-shadow: 0 11px 0 #c79500, 0 26px 44px rgba(0,12,39,.5); }
+    .clue.correct { border-color: #14d69b; border-top-color: #14d69b; background: #dffcf1; box-shadow: 0 10px 0 #078c66, 0 24px 40px rgba(0,13,42,.4); }
+    .clue.wrong { border-color: #ff6259; border-top-color: #ff6259; background: #ffe3df; box-shadow: 0 10px 0 #b8322b, 0 24px 40px rgba(0,13,42,.4); }
+    .answer-tag { position: absolute; top: 15px; right: 15px; z-index: 2; padding: 7px 11px; border: 2px solid rgba(255,255,255,.8); border-radius: 99px; font-size: 13px; font-weight: 950; letter-spacing: .04em; }
+    .answer-tag.spy { color: white; background: #079f73; box-shadow: 0 6px 0 #05684d, 0 10px 20px rgba(5,104,77,.28); }
+    .answer-tag.mine { color: white; background: #ed4037; box-shadow: 0 6px 0 #a4201a, 0 10px 20px rgba(164,32,26,.28); }
+    .clue-body {
+      position: relative; z-index: 1; display: flex; flex: 1 1 auto; flex-direction: column; align-items: stretch;
+      justify-content: flex-start; min-height: 100%; padding-top: 48px;
+    }
+    .letter {
+      position: absolute; top: 18px; left: 18px; z-index: 1; display: grid; place-items: center;
+      width: 46px; height: 46px; border-radius: 12px; color: white; background: #0a4ca3; border: 3px solid #8dc3ff;
+      box-shadow: 0 5px 0 #063575; font-size: 21px; font-weight: 950; margin: 0;
+    }
+    .selected .letter { color: #052b68; background: var(--yellow); border-color: white; box-shadow: 0 5px 0 #c79500; }
+    .clue-name {
+      position: absolute; top: 28px; left: 76px; right: 92px; z-index: 1;
+      color: var(--navy); font-size: 18px; font-weight: 900; line-height: 1.2;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      opacity: 0; transform: translateY(-2px); transition: opacity .18s ease, transform .18s ease;
+      pointer-events: none;
+    }
+    .clue.revealed .clue-name { opacity: 1; transform: translateY(0); }
+    .kind-tag-slot { flex: 0 0 22px; min-height: 22px; margin: 0 0 6px; }
+    .clue-text { display: block; margin: 0; width: 100%; font-size: 20px; font-weight: 750; line-height: 1.58; }
+    .tape { position: absolute; right: -27px; bottom: 14px; width: 92px; height: 24px; background: rgba(255,212,90,.45); transform: rotate(-38deg); }
+
+    .actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; }
+    .tip { color: rgba(255,255,255,.82); font-size: 15px; }
+    .primary { border: 0; border-radius: 14px; padding: 15px 27px; background: linear-gradient(135deg, var(--blue), #075bd5); color: white; font-weight: 850; cursor: pointer; box-shadow: 0 8px 0 var(--blue-deep); transition: transform .12s, box-shadow .12s; }
+    .primary:hover { transform: translateY(-2px); }
+    .primary:active { transform: translateY(5px); box-shadow: 0 3px 0 var(--blue-deep); }
+    .primary:disabled { cursor: not-allowed; opacity: .45; transform: none; box-shadow: 0 8px 0 #9aa9c4; }
+    .secondary, .ghost { border: 0; border-radius: 14px; padding: 13px 20px; font-weight: 850; cursor: pointer; }
+    .secondary { color: var(--blue); background: #e8f0ff; }
+    .ghost { color: var(--muted); background: transparent; border: 1px solid #dfe6f1; }
+    .secondary:disabled { opacity: .42; cursor: not-allowed; }
+
+    .result { display: none; margin-top: 26px; padding: 26px; color: var(--ink); border: 2px solid #bcd3f7; border-left: 8px solid var(--blue); border-radius: 19px; background: white; box-shadow: 0 15px 32px rgba(8,45,105,.12); }
+    .result.show { display: grid; grid-template-columns: auto 1fr; gap: 16px; animation: rise .28s ease; }
+    .result.good { background: #eafff7; border-color: #10bd83; }
+    .result.bad { background: #fff0ee; border-color: var(--coral); }
+    .result-icon { font-size: 32px; }
+    .result h2 { margin: 0 0 8px; font-size: 24px; }
+    .result p { margin: 6px 0; line-height: 1.72; font-size: 17px; }
+    .source { color: var(--muted); }
+
+    .start, .finish { display: none; padding: 34px 34px 36px; text-align: center; }
+    .start.active, .finish.active { display: block; }
+    .start { position: relative; isolation: isolate; overflow: hidden; color: white; background: linear-gradient(135deg, #052b68 0%, #0969dc 55%, #159ddc 100%); }
+    .start > :not(.start-map) { position: relative; z-index: 1; }
+    .start-map {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .18;
+      background: url("assets/world-map.png") center / cover no-repeat;
+      filter: saturate(.72) contrast(1.08) brightness(.9) hue-rotate(2deg);
+    }
+    .start .eyebrow { color: var(--yellow); }
+    .start h1 { color: white; font-size: clamp(40px, 5vw, 64px); text-shadow: 0 5px 24px rgba(0,20,60,.3); }
+    .start .tagline { margin-bottom: 6px; color: #fff1a9; font-size: 22px; font-weight: 900; letter-spacing: .04em; }
+    .start .play-desc { margin-bottom: 14px; color: rgba(255,255,255,.86); font-size: 16px; }
+    .start h1, .finish h1 { max-width: 720px; margin: 8px auto; }
+    .start p, .finish p { max-width: 640px; margin: 0 auto 15px; line-height: 1.68; }
+    .start p { color: rgba(255,255,255,.82); }
+    .rules { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; max-width: 820px; margin: 14px auto 14px; }
+    .rule { padding: 20px; color: white; background: rgba(2,34,88,.48); border: 1px solid rgba(255,255,255,.24); border-radius: 16px; font-size: 16px; box-shadow: 0 12px 28px rgba(0,25,70,.15); }
+    .rule b { color: var(--yellow); }
+    .rule b { display: block; font-size: 26px; margin-bottom: 7px; }
+    .big-score { font-size: 82px; line-height: 1; font-weight: 950; color: var(--blue); margin: 18px 0 8px; }
+    .mode-wrap { max-width: 940px; margin: 10px auto 10px; padding: 14px 16px; text-align: left; border: 1px solid rgba(255,255,255,.2); border-radius: 18px; background: rgba(2,32,82,.42); }
+    .mode-wrap.attention { animation: bankFocus 1.1s ease 2; }
+    .mode-label { display: block; margin-bottom: 9px; color: rgba(255,255,255,.82); font-size: 15px; font-weight: 800; }
+    .modes { display: flex; flex-wrap: wrap; gap: 9px; }
+    .mode-btn { padding: 12px 16px; border: 1px solid #dce5f2; border-radius: 12px; color: var(--ink); background: white; cursor: pointer; font-size: 16px; font-weight: 750; }
+    .mode-btn.active { border-color: var(--yellow); color: var(--navy); background: var(--yellow); box-shadow: 0 5px 0 #d8aa14; }
+    .mode-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .class-note { display: block; margin: 8px auto 0; color: rgba(255,255,255,.74); font-size: 13px; text-align: center; }
+    .choice-row { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: end; }
+    .timer-options { display: flex; gap: 7px; }
+    .timer-btn { padding: 12px 14px; border: 1px solid #dce5f2; border-radius: 12px; color: var(--muted); background: white; cursor: pointer; font-size: 15px; font-weight: 750; white-space: nowrap; }
+    .timer-btn.active { color: var(--navy); border-color: var(--yellow); background: var(--yellow); box-shadow: 0 4px 0 #d8aa14; }
+    .storage-note { display: block; margin-top: 7px; color: rgba(255,255,255,.66); font-size: 13px; }
+    .start > .primary { margin-top: 2px; color: var(--navy); background: linear-gradient(135deg, #ffe777, var(--yellow)); box-shadow: 0 8px 0 #d49d09; }
+    .switch { display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; border-radius: 13px; color: var(--muted); background: rgba(255,255,255,.82); font-size: 13px; font-weight: 750; cursor: pointer; white-space: nowrap; }
+    .switch input { position: absolute; opacity: 0; pointer-events: none; }
+    .switch-track { position: relative; width: 36px; height: 21px; border-radius: 99px; background: #bdc8d9; transition: .2s; }
+    .switch-track::after { content: ""; position: absolute; width: 15px; height: 15px; left: 3px; top: 3px; border-radius: 50%; background: white; transition: .2s; }
+    .switch input:checked + .switch-track { background: var(--blue); }
+    .switch input:checked + .switch-track::after { transform: translateX(15px); }
+    .finish-summary { display: flex; justify-content: center; gap: 12px; margin: 20px auto; }
+    .summary-chip { min-width: 105px; padding: 12px 16px; border-radius: 14px; background: white; border: 1px solid #e4eaf3; }
+    .summary-chip b { display: block; font-size: 24px; }
+    .summary-chip span { color: var(--muted); font-size: 12px; }
+    .wrong-box { max-width: 860px; margin: 24px auto; text-align: left; }
+    .wrong-box > h2 { margin: 0 0 14px; font-size: 24px; }
+    .wrong-list { display: grid; gap: 10px; max-height: 390px; overflow: auto; padding-right: 4px; }
+    .wrong-item { padding: 19px 21px; border: 1px solid #e5eaf2; border-left: 5px solid var(--coral); border-radius: 14px; background: white; }
+    .wrong-item summary { cursor: pointer; font-size: 19px; font-weight: 850; line-height: 1.5; }
+    .wrong-item p { max-width: none; margin: 10px 0 0; font-size: 17px; line-height: 1.72; }
+    .finish-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+    .finish-time { margin: -7px auto 12px !important; color: var(--blue) !important; font-weight: 850; }
+    .watermark { padding: 8px 0 0; color: #71819a; text-align: center; font-size: 13px; }
+    .finish { color: white; background: linear-gradient(145deg, #062b63 0%, #073b82 58%, #0a4ca3 100%); }
+    .finish .eyebrow, .finish .big-score, .finish .finish-time { color: var(--yellow) !important; }
+    .finish > p { color: rgba(255,255,255,.78); }
+    .finish .wrong-box > h2 { color: white; }
+    .finish .wrong-item, .finish .summary-chip { color: var(--ink); box-shadow: 0 10px 24px rgba(0,18,52,.2); }
+    .finish .primary { color: var(--navy); background: var(--yellow); box-shadow: 0 8px 0 #c79500; }
+    .finish .secondary { color: #073b82; background: #dff0ff; }
+    .finish .ghost { color: white; border-color: rgba(255,255,255,.48); background: rgba(2,30,74,.42); }
+    #playView { display: none; }
+    #playView.active { display: block; }
+
+    body.projector { background: #fff; }
+    body.projector main::after, body.projector .tape { display: none; }
+    body.projector header { color: var(--navy); }
+    body.projector .brand { text-shadow: none; }
+    body.projector .brand small { color: #607391; }
+    body.projector .watermark { padding: 10px 0 34px; color: #71819a; }
+    body.projector .sound-toggle { border-width: 2px; font-size: 15px; }
+    body.projector .start-map { opacity: .14; }
+    body.projector .app { width: min(1540px, calc(100% - 20px)); }
+    body.projector #playView { background: linear-gradient(145deg, #041f49, #062f6a 55%, #073b82); padding-bottom: 18px; }
+    body.projector #playView::before { opacity: .05; }
+    body.projector #playView.active::after { content: ""; display: block; height: 150px; }
+    body.projector #playView .hero { gap: 16px; padding: 24px 34px 12px; align-items: start; }
+    body.projector #playView .hero p { margin-top: 2px; }
+    body.projector .play-side { gap: 8px; }
+    body.projector .play-nav { gap: 6px; }
+    body.projector .play-nav-btn { padding: 8px 12px; border-width: 2px; font-size: 14px; }
+    body.projector .round-badge, body.projector .timer-badge { border: 3px solid var(--yellow); font-size: 18px; }
+    body.projector .progress { margin: 0 34px; }
+    body.projector .game { padding: 18px 34px 30px; }
+    body.projector .prompt { margin-bottom: 10px; }
+    body.projector .prompt strong { font-size: 19px; }
+    body.projector .clue { min-height: 220px; padding: 22px; border-width: 4px; border-top-width: 8px; box-shadow: 0 11px 0 rgba(0,14,44,.5), 0 25px 42px rgba(0,10,34,.42); }
+    body.projector .clue-body { padding-top: 56px; }
+    body.projector .clue-text { font-size: 27px; line-height: 1.55; }
+    body.projector .letter { top: 20px; left: 20px; width: 49px; height: 49px; font-size: 22px; }
+    body.projector .clue-name { top: 30px; left: 84px; right: 104px; font-size: 23px; }
+    body.projector .kind-tag-slot { flex-basis: 26px; min-height: 26px; margin-bottom: 8px; }
+    body.projector .actions { margin-top: 14px; }
+    body.projector .result { border-left-width: 9px; }
+    body.projector .result h2 { font-size: 30px; }
+    body.projector .result p { font-size: 21px; }
+    body.projector .wrong-box > h2 { font-size: 28px; }
+    body.projector .wrong-item summary { font-size: 22px; }
+    body.projector .wrong-item p { font-size: 20px; }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+    @keyframes pulse { 50% { transform: scale(1.06); } }
+    @keyframes bankFocus { 50% { border-color: var(--yellow); box-shadow: 0 0 0 5px rgba(255,218,77,.2), 0 18px 36px rgba(0,20,60,.28); } }
+    @media (max-width: 850px) { .cards { grid-template-columns: repeat(2, 1fr); } .clue { min-height: 175px; } .clue-body { padding-top: 46px; } }
+    @media (max-width: 560px) {
+      .app { width: min(100% - 18px, 1180px); padding-top: 12px; }
+      header { align-items: flex-start; } .brand small { display: none; } .header-tools { flex-direction: column-reverse; align-items: flex-end; gap: 7px; }
+      .stat { padding: 8px 10px; } .hero { padding: 27px 20px 18px; grid-template-columns: 1fr; }
+      .round-badge { display: none; } .progress { margin: 0 20px; } .game { padding: 22px 20px 28px; }
+      .cards { grid-template-columns: 1fr; } .clue { min-height: 142px; padding: 20px 18px; } .clue-body { padding-top: 44px; } .letter { top: 16px; left: 16px; }
+      .clue-name { top: 24px; left: 70px; right: 82px; font-size: 16px; }
+      .kind-tag-slot { flex-basis: 20px; min-height: 20px; margin-bottom: 6px; }
+      .actions { align-items: stretch; flex-direction: column; } .primary { width: 100%; }
+      .rules { grid-template-columns: 1fr; } .start, .finish { padding: 30px 18px 34px; }
+      .choice-row { grid-template-columns: 1fr; gap: 13px; } .modes { display: grid; grid-template-columns: 1fr 1fr; } .mode-btn { font-size: 13px; }
+      .timer-options { display: grid; grid-template-columns: repeat(3,1fr); } .timer-btn { padding: 9px 5px; font-size: 12px; }
+      .play-side { justify-items: stretch; } .play-nav { justify-content: flex-start; } .play-nav-btn { flex: 1; padding: 9px 7px; }
+      .round-tools { align-items: flex-start; flex-direction: row; } .timer-badge { min-width: 82px; }
+      .finish-summary { flex-wrap: wrap; } .finish-actions { display: grid; }
+      body.projector #playView { padding-bottom: 16px; }
+      body.projector #playView.active::after { height: 96px; }
+      body.projector #playView .hero { padding: 18px 20px 10px; }
+      body.projector .progress { margin: 0 20px; }
+      body.projector .game { padding: 16px 20px 26px; }
+      body.projector .clue { min-height: 155px; } body.projector .clue-body { padding-top: 48px; } body.projector .clue-name { top: 26px; left: 72px; right: 90px; font-size: 17px; } body.projector .clue-text { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">🌍</span><div>地理卧底局<small>七年级下册 · 区域地理复习挑战</small></div></div>
+      <div class="header-tools">
+        <label class="switch" title="放大关键信息并减少装饰"><input type="checkbox" id="projectorToggle"><span class="switch-track"></span>投屏模式</label>
+        <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" title="关闭课堂声效">🔊 声效开</button>
+        <div class="scoreboard">
+          <div class="stat"><span>题号</span><strong id="roundStat">—</strong></div>
+          <div class="stat"><span>得分</span><strong id="scoreStat">0</strong></div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="start active" id="startView">
+        <div class="start-map" aria-hidden="true"></div>
+        <div class="eyebrow">CLASSROOM GAME · 课堂挑战</div>
+        <h1>世界区域“找卧底”</h1>
+        <p class="tagline">看线索，找异类，记住区域特征</p>
+        <p class="play-desc">三条线索属于同一个国家或地区，另一条来自别处。</p>
+        <div class="rules">
+          <div class="rule"><b>①</b>阅读四条线索</div>
+          <div class="rule"><b>②</b>选出唯一异类</div>
+          <div class="rule"><b>③</b>查看教材解析</div>
+        </div>
+        <div class="mode-wrap">
+          <div class="choice-row">
+            <div>
+              <span class="mode-label">题库</span>
+              <div class="modes" id="modeButtons">
+                <button class="mode-btn active" data-mode="all">全册随机</button>
+                <button class="mode-btn" data-mode="亚洲">亚洲专题</button>
+                <button class="mode-btn" data-mode="欧非澳">欧非澳专题</button>
+                <button class="mode-btn" data-mode="美洲极地">美洲·极地专题</button>
+                <button class="mode-btn" data-mode="wrong" id="wrongModeBtn">错题重练</button>
+              </div>
+            </div>
+            <div>
+              <span class="mode-label">计时</span>
+              <div class="timer-options" id="timerButtons">
+                <button class="timer-btn active" data-timer="none">不限时</button>
+                <button class="timer-btn" data-timer="up">正向计时</button>
+                <button class="timer-btn" data-timer="down">5分钟挑战</button>
+              </div>
+            </div>
+          </div>
+          <small class="storage-note">错题记录保存在本机浏览器。</small>
+        </div>
+        <button class="primary" id="startBtn">开始挑战 · 本轮 10 题</button>
+        <span class="class-note">适合区域地理复习、课前热身与知识辨析</span>
+      </section>
+
+      <section id="playView">
+        <div class="hero">
+          <div><div class="eyebrow">WHO IS THE SPY?</div><h1>谁是卧底？</h1><p>三条同源，一条异类。选出“混进来”的那一条。</p></div>
+          <div class="play-side">
+            <nav class="play-nav" aria-label="答题导航">
+              <button class="play-nav-btn" id="playHomeBtn">⌂ 返回主页</button>
+              <button class="play-nav-btn" id="switchBankBtn">▦ 切换题库</button>
+              <button class="play-nav-btn" id="restartRoundBtn">↻ 重开本轮</button>
+            </nav>
+            <div class="round-tools"><div class="round-badge" id="roundBadge">第 1 / 10 题</div><div class="timer-badge" id="timerDisplay" hidden>00:00</div></div>
+          </div>
+        </div>
+        <div class="progress"><i id="progressBar"></i></div>
+        <div class="game">
+          <div class="prompt"><strong id="difficulty">热身题</strong><span>点击卡片作答</span></div>
+          <div class="cards" id="cards"></div>
+          <div class="actions"><span class="tip" id="tip">先观察它们的共同点，再找破绽。</span><button class="primary" id="actionBtn" disabled>锁定卧底</button></div>
+          <aside class="result" id="result" aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <section class="finish" id="finishView">
+        <div class="eyebrow">MISSION COMPLETE</div>
+        <div class="big-score" id="finalScore">0</div>
+        <h1 id="finalTitle">侦查结束</h1>
+        <p id="finalText"></p>
+        <p class="finish-time" id="finishTime" hidden></p>
+        <div class="finish-summary" id="finishSummary"></div>
+        <div class="wrong-box" id="wrongBox"></div>
+        <div class="finish-actions">
+          <button class="primary" id="restartBtn">再来一轮</button>
+          <button class="secondary" id="retryWrongBtn">错题再战</button>
+          <button class="ghost" id="homeBtn">返回题库</button>
+        </div>
+      </section>
+    </main>
+    <footer class="watermark">© 未泱君｜课堂地理互动工具</footer>
+  </div>
+
+  <script>
+
+    const k=text=>({text,style:'keyword'});
+    const s=text=>({text,style:'short'});
+
+    /* 严格按新版教材筛选：卡片只使用关键词和简洁描述，较长的因果信息留在解析区。 */
+    const knowledgeBanks={
+      '日本':{
+        keywords:[k('太平洋西北部岛国'),k('四大岛'),k('富士山'),k('多火山、地震'),k('人口老龄化'),k('温泉文化'),k('优良港湾'),k('对外依赖强')],
+        descriptions:[s('山地丘陵广布，沿海平原狭小'),s('工业集中在太平洋和濑户内海沿岸'),s('大量进口工业原料和燃料'),s('企业积极扩大海外投资'),s('海运服务原料进口和产品出口'),s('国土南北狭长'),s('海岸线曲折'),s('深水港和专业码头较多')],
+        analysisNotes:['位于板块交界处使火山、地震频繁，温泉和地热资源也较丰富。','人口老龄化会带来劳动力短缺和社会保障负担。','工业沿海布局便于进口原料和出口产品。'],
+        spyClues:[k('四大岛'),k('富士山'),k('人口老龄化'),k('优良港湾'),s('工业集中在太平洋和濑户内海沿岸'),s('大量进口工业原料和燃料'),s('海运服务原料进口和产品出口'),s('企业积极扩大海外投资')]
+      },
+      '东南亚':{
+        keywords:[k('十字路口'),k('马六甲海峡'),k('中南半岛'),k('马来群岛'),k('海上生命线'),k('热带季风'),k('热带雨林'),k('稻米出口')],
+        descriptions:[s('沟通两大洋'),s('山河相间，纵列分布'),s('城市多在大河沿岸和河口三角洲'),s('盛产天然橡胶、棕榈油和椰子'),s('人口稠密，耕地较少'),s('地处亚洲与大洋洲之间'),s('全年高温、降水丰沛'),s('热带水果大量出口中国')],
+        analysisNotes:['高温多雨的气候适合水稻和热带经济作物。','大河沿岸地势平坦、水源和交通便利，但也有洪涝风险。','马六甲海峡是重要海运通道。'],
+        spyClues:[k('马六甲海峡'),k('中南半岛'),k('马来群岛'),k('稻米出口'),s('沟通两大洋'),s('山河相间，纵列分布'),s('城市多在大河沿岸和河口三角洲'),s('盛产天然橡胶、棕榈油和椰子')]
+      },
+      '印度':{
+        keywords:[k('南亚面积最大'),k('世界人口大国'),k('喜马拉雅山脉'),k('恒河平原'),k('德干高原'),k('热带季风'),k('水稻和小麦'),k('服务外包')],
+        descriptions:[s('北部高山、中部平原、南部高原'),s('雨季盛行西南季风'),s('季风不稳定，水旱灾害频发'),s('恒河平原和部分沿海人口稠密'),s('英语普及且劳动力成本较低'),s('人口密度高且分布不均'),s('旱季盛行东北季风'),s('发展水利和改良品种')],
+        analysisNotes:['西南季风的强弱和进退影响降水，容易造成水旱灾害。','人口众多既提供劳动力和市场，也给资源、粮食和发展带来压力。','服务外包是新版教材经济部分的重要内容。'],
+        spyClues:[k('南亚面积最大'),k('恒河平原'),k('德干高原'),k('服务外包'),s('北部高山、中部平原、南部高原'),s('雨季盛行西南季风'),s('季风不稳定，水旱灾害频发'),s('英语普及且劳动力成本较低')]
+      },
+      '俄罗斯':{
+        keywords:[k('世界陆地面积最大的国家'),k('横跨亚欧'),k('温带大陆性气候'),k('世界能源大国'),k('西伯利亚大铁路'),k('亚欧大陆桥'),k('油气管道'),k('莫斯科')],
+        descriptions:[s('冬季寒冷漫长，夏季温暖短促'),s('人口和城市集中在欧洲部分'),s('耕地集中在西南部和南部'),s('铁路以莫斯科为中心呈放射状'),s('油气主要依靠管道运输'),s('资源丰富，种类多、储量大'),s('小麦出口量居世界前列'),s('航空航天和核技术先进')],
+        analysisNotes:['欧洲部分面积较小却集中了大部分人口和经济活动，因此俄罗斯被视为欧洲国家。','丰富能源推动出口，也造成经济对能源和原材料依赖。','俄罗斯需要增加高技术投入，推动经济结构转型。'],
+        spyClues:[k('世界陆地面积最大的国家'),k('世界能源大国'),k('西伯利亚大铁路'),k('亚欧大陆桥'),s('人口和城市集中在欧洲部分'),s('铁路以莫斯科为中心呈放射状'),s('油气主要依靠管道运输'),s('资源丰富，种类多、储量大')]
+      },
+      '西亚':{
+        keywords:[k('三洲五海之地'),k('世界石油宝库'),k('波斯湾'),k('霍尔木兹海峡'),k('苏伊士运河'),k('土耳其海峡'),k('热带沙漠'),k('贫乏的水资源')],
+        descriptions:[s('联系亚、欧、非三洲'),s('石油集中在波斯湾及其沿岸'),s('气候干燥，河流稀少'),s('采用滴灌发展节水农业'),s('海水淡化扩大淡水供应'),s('沟通东西方海运'),s('石油埋藏浅、易开采、品质好'),s('石油大量输往东亚、欧洲和北美')],
+        analysisNotes:['霍尔木兹海峡是波斯湾沿岸重要出海通道，影响石油海运。','地下水不可过度开采，喷灌可能造成地下水枯竭。','新版教材以位置、石油和水资源为主线。'],
+        spyClues:[k('三洲五海之地'),k('世界石油宝库'),k('霍尔木兹海峡'),k('苏伊士运河'),s('石油集中在波斯湾及其沿岸'),s('气候干燥，河流稀少'),s('采用滴灌发展节水农业'),s('海水淡化扩大淡水供应')]
+      },
+      '欧洲西部':{
+        keywords:[k('发达国家集中'),k('最早工业化地区'),k('温带海洋性气候'),k('畜牧业发达'),k('牧草是绿色金子'),k('巴黎盆地'),k('地中海气候'),k('繁荣的旅游业')],
+        descriptions:[s('海岸线曲折，平原面积广大'),s('气候终年温和湿润'),s('多汁牧草适合牛羊生长'),s('畜牧业机械化、自动化程度高'),s('中欧班列联系中国与欧洲多国'),s('北临北冰洋，西临大西洋'),s('巴黎盆地发展种植业'),s('地中海沿岸种植油橄榄')],
+        analysisNotes:['平原地形和温带海洋性气候有利于多汁牧草生长，形成畜牧业和相应饮食结构。','旅游资源兼有自然景观、历史名城和文化遗产。','欧洲西部工业化早，多数国家经济发达。'],
+        spyClues:[k('发达国家集中'),k('温带海洋性气候'),k('牧草是绿色金子'),k('巴黎盆地'),s('牛羊肉、鲜奶和乳制品常见'),s('畜牧业机械化、自动化程度高'),s('地中海沿岸种植油橄榄'),s('中欧班列联系中国与欧洲多国')]
+      },
+      '撒哈拉以南非洲':{
+        keywords:[k('热带草原广布'),k('干湿两季'),k('猴面包树'),k('传统茅草屋'),k('人口粮食环境'),k('荒漠南缘绿化带'),k('初级产品出口'),k('是近几十年来全球经济增长最快的地区之一')],
+        descriptions:[s('赤道横穿区域中部'),s('地势由东南向西北倾斜'),s('人口快速增长加剧粮食问题'),s('旱灾影响粮食生产'),s('中国合作涉及采矿、基建和制造业'),s('地形以高原为主'),s('毁林开荒和过度放牧加剧荒漠化'),s('热带草原干湿季分明')],
+        analysisNotes:['“高原大陆”只能概括非洲大陆整体地形，不能替代本区域的气候、人口和经济特征。','毁林开荒和过度放牧会加剧水土流失、草原退化和荒漠化。','经济结构正在逐步多样化。'],
+        spyClues:[k('热带草原广布'),k('猴面包树'),k('人口粮食环境'),k('荒漠南缘绿化带'),s('赤道横穿区域中部'),s('人口快速增长加剧粮食问题'),s('旱灾影响粮食生产'),s('毁林开荒和过度放牧加剧荒漠化')]
+      },
+      '澳大利亚':{
+        keywords:[k('独占一个大陆'),k('三大地形区'),k('大分水岭'),k('大堡礁'),k('活化石博物馆'),k('骑在羊背上'),k('坐在矿车上'),k('堪培拉')],
+        descriptions:[s('西部高原、中部平原、东部山地'),s('人口和城市集中在东南沿海'),s('牧羊带分布受降水影响'),s('矿产丰富且开采机械化'),s('服务业已成为经济支柱'),s('位于两大洋之间'),s('地势低平，气候炎热干燥'),s('袋鼠、考拉等特有动物多')],
+        analysisNotes:['长期孤立的地理环境使古老生物较多。','炎热干燥的自然条件影响人口、城市和牧羊带分布。','农牧业和矿业称号具有代表性，但服务业已成为经济支柱。'],
+        spyClues:[k('独占一个大陆'),k('活化石博物馆'),k('骑在羊背上'),k('坐在矿车上'),s('西部高原、中部平原、东部山地'),s('人口和城市集中在东南沿海'),s('牧羊带分布受降水影响'),s('矿产丰富且开采机械化')]
+      },
+      '美国':{
+        keywords:[k('移民国家'),k('农业地区专门化'),k('农业机械化'),k('硅谷'),k('高技术产业'),k('资源消耗大国'),k('五大湖'),k('密西西比河')],
+        descriptions:[s('本土东临大西洋、西濒太平洋'),s('地形呈南北纵列分布'),s('农业人口少但生产规模大'),s('形成小麦区、玉米带和乳畜带'),s('人均资源消耗远高于世界平均'),s('中部平原面积广大'),s('接收移民数量多'),s('大量进口资源和高耗资源产品')],
+        analysisNotes:['自然条件和社会经济条件共同形成农业地区专门化。','移民带来多元文化，同时社会长期存在种族歧视。','工业和高技术产业发达，但资源消费量也很大。'],
+        spyClues:[k('农业地区专门化'),k('硅谷'),k('高技术产业'),k('资源消耗大国'),s('本土东临大西洋、西濒太平洋'),s('农业人口少但生产规模大'),s('形成小麦区、玉米带和乳畜带'),s('人均资源消耗远高于世界平均')]
+      },
+      '巴西':{
+        keywords:[k('南美洲面积最大的国家'),k('混血种人为主'),k('桑巴舞'),k('狂欢节'),k('咖啡王国'),k('世界面积最大的高原'),k('世界最大雨林平原'),k('热带雨林')],
+        descriptions:[s('位于南美洲东部，东临大西洋'),s('西北分布世界最大的热带雨林平原'),s('东南分布世界面积最大的高原'),s('咖啡、蔗糖和大豆产量大'),s('发展民用飞机和生物燃料'),s('雨林开发会影响全球气候'),s('东南沿海分布重要工业中心'),s('铁矿储量大、品质优')],
+        analysisNotes:['巴西文化体现欧洲、非洲和原住民文化融合。','农业科技扩大了热带作物产区，工业中心多在东南沿海。','雨林开发会造成水土流失、生物多样性锐减并影响全球气候，需要兼顾保护与合理开发。'],
+        spyClues:[k('混血种人为主'),k('桑巴舞'),k('咖啡王国'),k('热带雨林'),s('西北分布世界最大的热带雨林平原'),s('东南分布世界面积最大的高原'),s('发展民用飞机和生物燃料'),s('雨林开发会影响全球气候')]
+      },
+      '极地地区':{
+        keywords:[k('冰雪高原'),k('白色荒漠'),k('风库'),k('天然实验室'),k('企鹅'),k('冰原巨熊'),k('多个极寒科考站'),k('黄河站')],
+        descriptions:[s('主体是被厚冰覆盖的大陆'),s('中心是一片被大陆环绕的海洋'),s('没有常住居民'),s('有居民长期生活'),s('大陆型极地比海洋型极地更寒冷'),s('我国在此地区建站多选一至二月'),s('全球变暖加快冰川海冰消融'),s('生态脆弱，破坏后难以恢复')],
+        analysisNotes:['南极代表动物是企鹅，北极代表动物是北极熊。','南极暖季为11月至次年3月。','全球变暖使冰川和海冰消融，资源开发、航运和旅游都可能给脆弱生态带来压力。'],
+        spyClues:[k('冰雪高原'),k('白色荒漠'),k('冰原巨熊'),k('黄河站'),s('主体是被厚冰覆盖的大陆'),s('中心是一片被大陆环绕的海洋'),s('没有常住居民'),s('有居民长期生活')]
+      }
+    };
+
+    /* 挑战题显式使用易混区域组合；所有卡片线索均来自上方筛选后的教材线索池。 */
+    const challengeComparisons={
+      '日本|俄罗斯':{
+        home:[k('四大岛'),k('人口老龄化'),s('大量进口工业原料和燃料'),s('工业集中在太平洋和濑户内海沿岸'),s('企业积极扩大海外投资'),s('海运服务原料进口和产品出口')],
+        spy:[k('世界能源大国'),s('资源丰富，种类多、储量大'),s('油气主要依靠管道运输'),s('人口和城市集中在欧洲部分')]
+      },
+      '东南亚|西亚':{
+        home:[k('马六甲海峡'),k('稻米出口'),s('沟通两大洋'),s('盛产天然橡胶、棕榈油和椰子'),s('全年高温、降水丰沛'),s('城市多在大河沿岸和河口三角洲')],
+        spy:[k('霍尔木兹海峡'),s('石油集中在波斯湾及其沿岸'),s('气候干燥，河流稀少'),s('海水淡化扩大淡水供应')]
+      },
+      '印度|东南亚':{
+        home:[k('恒河平原'),k('德干高原'),k('服务外包'),s('北部高山、中部平原、南部高原'),s('季风不稳定，水旱灾害频发'),s('英语普及且劳动力成本较低')],
+        spy:[k('马六甲海峡'),s('山河相间，纵列分布'),s('盛产天然橡胶、棕榈油和椰子'),s('城市多在大河沿岸和河口三角洲')]
+      },
+      '俄罗斯|美国':{
+        home:[k('世界能源大国'),k('西伯利亚大铁路'),s('资源丰富，种类多、储量大'),s('油气主要依靠管道运输'),s('小麦出口量居世界前列'),s('航空航天和核技术先进')],
+        spy:[k('硅谷'),k('农业地区专门化'),s('形成小麦区、玉米带和乳畜带'),s('人均资源消耗远高于世界平均')]
+      },
+      '西亚|撒哈拉以南非洲':{
+        home:[k('世界石油宝库'),k('贫乏的水资源'),s('气候干燥，河流稀少'),s('采用滴灌发展节水农业'),s('海水淡化扩大淡水供应'),s('石油集中在波斯湾及其沿岸')],
+        spy:[k('热带草原广布'),k('人口粮食环境'),s('旱灾影响粮食生产'),s('毁林开荒和过度放牧加剧荒漠化')]
+      },
+      '欧洲西部|澳大利亚':{
+        home:[k('温带海洋性气候'),k('牧草是绿色金子'),s('气候终年温和湿润'),s('多汁牧草适合牛羊生长'),s('畜牧业机械化、自动化程度高'),s('海岸线曲折，平原面积广大')],
+        spy:[k('独占一个大陆'),k('坐在矿车上'),s('牧羊带分布受降水影响'),s('人口和城市集中在东南沿海')]
+      },
+      '撒哈拉以南非洲|巴西':{
+        home:[k('热带草原广布'),k('猴面包树'),k('人口粮食环境'),s('人口快速增长加剧粮食问题'),s('旱灾影响粮食生产'),s('毁林开荒和过度放牧加剧荒漠化')],
+        spy:[k('热带雨林'),k('咖啡王国'),s('西北分布世界最大的热带雨林平原'),s('雨林开发会影响全球气候')]
+      },
+      '澳大利亚|巴西':{
+        home:[k('独占一个大陆'),k('坐在矿车上'),s('地势低平，气候炎热干燥'),s('牧羊带分布受降水影响'),s('人口和城市集中在东南沿海'),s('矿产丰富且开采机械化')],
+        spy:[k('热带雨林'),k('咖啡王国'),s('东南沿海分布重要工业中心'),s('雨林开发会影响全球气候')]
+      },
+      '美国|巴西':{
+        home:[k('农业地区专门化'),k('硅谷'),k('资源消耗大国'),s('农业人口少但生产规模大'),s('形成小麦区、玉米带和乳畜带'),s('人均资源消耗远高于世界平均')],
+        spy:[k('咖啡王国'),k('热带雨林'),s('发展民用飞机和生物燃料'),s('东南沿海分布重要工业中心')]
+      },
+      '巴西|澳大利亚':{
+        home:[k('热带雨林'),k('咖啡王国'),s('咖啡、蔗糖和大豆产量大'),s('东南沿海分布重要工业中心'),s('发展民用飞机和生物燃料'),s('雨林开发会影响全球气候')],
+        spy:[k('独占一个大陆'),k('坐在矿车上'),s('牧羊带分布受降水影响'),s('矿产丰富且开采机械化')]
+      },
+      '极地地区|北极地区':{
+        home:[k('白色荒漠'),k('风库'),k('企鹅'),s('主体是被厚冰覆盖的大陆'),s('没有常住居民'),s('比海洋型极地更寒冷')],
+        spy:[k('冰原巨熊'),k('黄河站'),k('海冰广布'),s('中心是一片被大陆环绕的海洋'),s('有居民长期生活')]
+      },
+      '南极地区|巴西':{
+        home:[k('企鹅'),k('白色荒漠'),k('风库'),s('主体是被厚冰覆盖的大陆'),s('没有常住居民'),s('比海洋型极地更寒冷')],
+        spy:[k('桑巴舞'),k('咖啡王国'),k('热带雨林'),s('西北分布世界最大的热带雨林平原'),s('东南沿海分布重要工业中心')]
+      },
+      '南极地区|东南亚':{
+        home:[k('企鹅'),k('白色荒漠'),k('风库'),s('主体是被厚冰覆盖的大陆'),s('没有常住居民'),s('比海洋型极地更寒冷')],
+        spy:[k('马六甲海峡'),k('中南半岛'),k('马来群岛'),k('稻米出口'),s('盛产天然橡胶、棕榈油和椰子')]
+      },
+      '北极地区|澳大利亚':{
+        home:[k('冰原巨熊'),k('黄河站'),k('海洋型极地'),k('海冰广布'),s('中心是一片被大陆环绕的海洋'),s('周边环绕大陆')],
+        spy:[k('独占一个大陆'),k('大分水岭'),k('大堡礁'),k('活化石博物馆'),k('坐在矿车上')]
+      },
+      '北极地区|印度':{
+        home:[k('冰原巨熊'),k('黄河站'),k('海洋型极地'),k('海冰广布'),s('中心是一片被大陆环绕的海洋'),s('周边环绕大陆')],
+        spy:[k('南亚面积最大'),k('恒河平原'),k('德干高原'),k('热带季风'),k('服务外包')]
+      }
+    };
+
+    /* 卡片防泄题词表：允许出现大洲尺度概念，但不得直接写出答案对象名称。 */
+    const forbiddenLeakWords=[
+      '撒哈拉以南非洲','欧洲西部','澳大利亚','东南亚','俄罗斯','日本','印度','西亚','中东','美国','巴西','南极','北极','非洲'
+    ];
+    const dynamicLeakWordMap={
+      '日本':['日本'],
+      '东南亚':['东南亚'],
+      '印度':['印度'],
+      '俄罗斯':['俄罗斯'],
+      '西亚':['西亚','中东'],
+      '欧洲西部':['欧洲西部'],
+      '撒哈拉以南非洲':['撒哈拉以南非洲','非洲'],
+      '澳大利亚':['澳大利亚'],
+      '美国':['美国'],
+      '巴西':['巴西'],
+      '极地地区':['南极','北极'],
+      '南极地区':['南极'],
+      '北极地区':['北极']
+    };
+
+    const sourceMap={
+      '日本':'第八章 第一节 日本（20—29页）','东南亚':'第八章 第二节 东南亚（30—37页）','印度':'第八章 第三节 印度（38—45页）','俄罗斯':'第八章 第四节 俄罗斯（46—54页）',
+      '西亚':'第九章 第一节 西亚（58—65页）','欧洲西部':'第九章 第二节 欧洲西部（66—73页）','撒哈拉以南非洲':'第九章 第三节 撒哈拉以南非洲（74—81页）','澳大利亚':'第九章 第四节 澳大利亚（82—88页）',
+      '美国':'第十章 第一节 美国（90—97页）','巴西':'第十章 第二节 巴西（98—106页）','极地地区':'第十一章 极地地区（109—117页）'
+    };
+    const summaryMap={
+      '日本':'岛国、地震防灾、人口老龄化和对外依赖强的经济共同构成日本的新教材主线',
+      '东南亚':'两洲两洋十字路口、热带农业和中南半岛沿河城市共同指向东南亚',
+      '印度':'人口、热带季风、粮食生产和服务外包共同指向印度',
+      '俄罗斯':'高纬寒冷、能源资源、铁路管道和经济转型共同指向俄罗斯',
+      '西亚':'三洲五海、波斯湾石油和水资源匮乏共同指向西亚',
+      '欧洲西部':'发达经济、海洋性气候、畜牧业和旅游业共同指向欧洲西部',
+      '撒哈拉以南非洲':'热带草原、人口粮食环境和经济转型共同指向撒哈拉以南非洲',
+      '澳大利亚':'独占大陆、特有动物、牧羊带、矿业和服务业共同指向澳大利亚',
+      '美国':'移民、农业专门化、高技术和资源消耗共同指向美国',
+      '巴西':'混血文化、热带农业、产业升级和雨林保护共同指向巴西',
+      '极地地区':'南北极差异、科学考察、资源开发和环境保护共同指向极地地区',
+      '南极地区':'陆地主体、酷寒干燥、无常住居民和企鹅等特征共同指向南极地区',
+      '北极地区':'海洋主体、周边大陆、周边陆地有人类长期居住和冰原巨熊等特征共同指向北极地区'
+    };
+    const polarVariantBanks={
+      '南极地区':{
+        keywords:[k('冰雪高原'),k('白色荒漠'),k('风库'),k('企鹅'),k('大陆型极地'),k('世界最寒冷的大陆'),k('淡水冰盖'),k('没有常住居民')],
+        descriptions:[s('主体是被厚冰覆盖的大陆'),s('没有常住居民'),s('比海洋型极地更寒冷'),s('我国在此地区建站多选一至二月'),s('烈风强劲，气候干燥'),s('代表动物是企鹅'),s('冰盖保存大量淡水资源'),s('降水稀少却冰雪覆盖')],
+        analysisNotes:['南极以陆地为主体，酷寒、干燥、烈风明显，无常住居民。','企鹅是南极地区的代表性动物，科学考察多选择南半球暖季。','南极生态环境脆弱，冰盖变化与全球气候密切相关。'],
+        spyClues:[k('冰雪高原'),k('白色荒漠'),k('风库'),k('企鹅'),s('主体是被厚冰覆盖的大陆'),s('没有常住居民'),s('比海洋型极地更寒冷'),s('我国在此地区建站多选一至二月')]
+      },
+      '北极地区':{
+        keywords:[k('冰原巨熊'),k('黄河站'),k('海洋型极地'),k('海冰广布'),k('周边环绕大陆'),k('周边陆地有人类长期居住'),k('极昼极夜'),k('海洋中心')],
+        descriptions:[s('中心是一片被大陆环绕的海洋'),s('有居民长期生活'),s('周边分布亚欧大陆和北美大陆'),s('海冰广布且季节变化明显'),s('代表动物是冰原巨熊'),s('黄河站位于此地区'),s('资源开发和航运活动受到关注'),s('周边陆地分布城镇和聚落')],
+        analysisNotes:['北极以海洋为主体，周边被亚欧大陆和北美大陆环绕。','北极地区有人类长期居住，黄河站体现我国的北半球极地科学考察。','北极海冰变化会影响航运、资源开发和生态保护。'],
+        spyClues:[k('冰原巨熊'),k('黄河站'),k('海洋型极地'),k('海冰广布'),s('中心是一片被大陆环绕的海洋'),s('有居民长期生活'),s('黄河站位于此地区'),s('周边陆地分布城镇和聚落')]
+      }
+    };
+    const unitMap={'日本':'亚洲','东南亚':'亚洲','印度':'亚洲','俄罗斯':'亚洲','西亚':'欧非澳','欧洲西部':'欧非澳','撒哈拉以南非洲':'欧非澳','澳大利亚':'欧非澳','美国':'美洲极地','巴西':'美洲极地','极地地区':'美洲极地','南极地区':'美洲极地','北极地区':'美洲极地'};
+    const modeLabelMap={all:'全册随机',亚洲:'亚洲专题',欧非澳:'欧非澳专题',美洲极地:'美洲·极地专题',wrong:'错题重练'};
+    const codeMap={'日本':'jp','东南亚':'sea','印度':'in','俄罗斯':'ru','西亚':'wa','欧洲西部':'we','撒哈拉以南非洲':'ssa','澳大利亚':'au','美国':'us','巴西':'br','极地地区':'polar','南极地区':'antarctic','北极地区':'arctic'};
+    const polarRegionSet=new Set(['极地地区','南极地区','北极地区']);
+    const manualPolarChallengePairs=[
+      ['南极地区','巴西'],
+      ['南极地区','东南亚'],
+      ['北极地区','澳大利亚'],
+      ['北极地区','印度']
+    ];
+    const manualAllowedPolarPairs=new Set(manualPolarChallengePairs.flatMap(([home,spy])=>[`${home}|${spy}`,`${spy}|${home}`]));
+    const invalidSpyPairs=new Set([
+      '俄罗斯|北极地区','北极地区|俄罗斯',
+      '美国|北极地区','北极地区|美国',
+      '俄罗斯|极地地区','极地地区|俄罗斯',
+      '美国|极地地区','极地地区|美国',
+      '俄罗斯|南极地区','南极地区|俄罗斯',
+      '美国|南极地区','南极地区|美国'
+    ]);
+    const nonExclusiveSpyCluePatterns=[
+      '有居民长期生活','生态脆弱','适合开展科学考察','全球变暖','资源开发受到关注',
+      '资源开发','海冰消融','气候寒冷','环境保护重要','人口较多','交通便利','工业发达','农业发展','经济发展较快'
+    ];
+    const allRegions=Object.keys(unitMap).filter(region=>region!=='极地地区');
+    const unitRegionsMap={
+      亚洲:allRegions.filter(region=>unitMap[region]==='亚洲'),
+      欧非澳:allRegions.filter(region=>unitMap[region]==='欧非澳'),
+      美洲极地:allRegions.filter(region=>unitMap[region]==='美洲极地')
+    };
+    const levels=['热身题','基础题','进阶题','挑战题'];
+    const riskyRepeatedTerms=['资源','消耗','南美洲','工业','农业','高原','平原','人口','气候','海洋','大洋'];
+
+    /* 第一阶段出题模型：人工审核题目模板。程序只在模板内部抽 3 条共同线索 + 1 条卧底线索，不再临时拼 home/spy。 */
+    const roundTemplates=[
+      {id:'asia-jp-in-01',mode:'亚洲',level:'热身题',home:'日本',spy:'印度',homeClues:[k('太平洋西北部岛国'),k('四大岛'),k('富士山'),k('多火山、地震'),s('工业集中在太平洋和濑户内海沿岸')],spyClues:[k('恒河平原'),k('德干高原'),k('服务外包'),s('雨季盛行西南季风')],avoidTerms:['优良港湾'],explain:'共同线索指向日本；卧底线索来自印度，集中体现南亚地形、季风和服务外包特征。',source:`${sourceMap['日本']}；${sourceMap['印度']}`},
+      {id:'asia-jp-ru-02',mode:'亚洲',level:'基础题',home:'日本',spy:'俄罗斯',homeClues:[k('四大岛'),k('富士山'),k('人口老龄化'),s('大量进口工业原料和燃料'),s('海运服务原料进口和产品出口')],spyClues:[k('世界能源大国'),k('西伯利亚大铁路'),s('资源丰富，种类多、储量大'),s('油气主要依靠管道运输')],avoidTerms:['北极地区'],explain:'共同对象是日本；卧底来自俄罗斯，突出能源资源和铁路管道运输。',source:`${sourceMap['日本']}；${sourceMap['俄罗斯']}`},
+      {id:'asia-sea-jp-03',mode:'亚洲',level:'基础题',home:'东南亚',spy:'日本',homeClues:[k('十字路口'),k('马六甲海峡'),k('中南半岛'),s('山河相间，纵列分布'),s('盛产天然橡胶、棕榈油和椰子')],spyClues:[k('四大岛'),k('富士山'),k('人口老龄化'),s('大量进口工业原料和燃料')],avoidTerms:['优良港湾'],explain:'共同线索指向东南亚；卧底线索来自日本。本题避免使用“优良港湾”这种容易与海运区域混淆的线索。',source:`${sourceMap['东南亚']}；${sourceMap['日本']}`},
+      {id:'asia-sea-wa-04',mode:'亚洲',level:'挑战题',home:'东南亚',spy:'西亚',homeClues:[k('马六甲海峡'),k('中南半岛'),k('马来群岛'),s('沟通两大洋'),s('盛产天然橡胶、棕榈油和椰子')],spyClues:[k('霍尔木兹海峡'),k('世界石油宝库'),s('石油集中在波斯湾及其沿岸'),s('气候干燥，河流稀少')],avoidTerms:['热带雨林'],explain:'共同对象是东南亚；卧底来自西亚。两者都位置重要，但海峡、资源和气候特征不同。',source:`${sourceMap['东南亚']}；${sourceMap['西亚']}`},
+      {id:'asia-in-sea-05',mode:'亚洲',level:'挑战题',home:'印度',spy:'东南亚',homeClues:[k('恒河平原'),k('德干高原'),k('服务外包'),s('北部高山、中部平原、南部高原'),s('季风不稳定，水旱灾害频发')],spyClues:[k('马六甲海峡'),k('中南半岛'),k('马来群岛'),s('山河相间，纵列分布')],avoidTerms:['稻米出口'],explain:'共同线索指向印度；卧底来自东南亚。本题特意不用“稻米出口”，避免与印度粮食作物学习内容混淆。',source:`${sourceMap['印度']}；${sourceMap['东南亚']}`},
+      {id:'asia-in-ru-06',mode:'亚洲',level:'基础题',home:'印度',spy:'俄罗斯',homeClues:[k('南亚面积最大'),k('恒河平原'),k('德干高原'),k('热带季风'),s('英语普及且劳动力成本较低')],spyClues:[k('世界陆地面积最大的国家'),k('世界能源大国'),s('铁路以莫斯科为中心呈放射状'),s('油气主要依靠管道运输')],avoidTerms:['北极地区'],explain:'共同对象是印度；卧底来自俄罗斯，二者在人口、气候、资源和交通特征上差异明显。',source:`${sourceMap['印度']}；${sourceMap['俄罗斯']}`},
+      {id:'asia-ru-jp-07',mode:'亚洲',level:'进阶题',home:'俄罗斯',spy:'日本',homeClues:[k('世界陆地面积最大的国家'),k('世界能源大国'),k('西伯利亚大铁路'),s('资源丰富，种类多、储量大'),s('人口和城市集中在欧洲部分')],spyClues:[k('四大岛'),k('富士山'),k('人口老龄化'),s('工业集中在太平洋和濑户内海沿岸')],avoidTerms:['北极地区'],explain:'共同线索指向俄罗斯；卧底来自日本，重点区分资源大国和岛国工业布局。',source:`${sourceMap['俄罗斯']}；${sourceMap['日本']}`},
+      {id:'asia-ru-wa-08',mode:'亚洲',level:'挑战题',home:'俄罗斯',spy:'西亚',homeClues:[k('世界能源大国'),k('亚欧大陆桥'),k('油气管道'),s('铁路以莫斯科为中心呈放射状'),s('资源丰富，种类多、储量大')],spyClues:[k('霍尔木兹海峡'),k('波斯湾'),k('热带沙漠'),s('石油集中在波斯湾及其沿岸')],avoidTerms:['北极地区','极地地区'],explain:'共同对象是俄罗斯；卧底来自西亚。两者都涉及能源，但位置、运输通道和气候特征不同。',source:`${sourceMap['俄罗斯']}；${sourceMap['西亚']}`},
+      {id:'asia-wa-sea-09',mode:'亚洲',level:'基础题',home:'西亚',spy:'东南亚',homeClues:[k('三洲五海之地'),k('世界石油宝库'),k('霍尔木兹海峡'),s('气候干燥，河流稀少'),s('海水淡化扩大淡水供应')],spyClues:[k('马六甲海峡'),k('中南半岛'),s('山河相间，纵列分布'),s('盛产天然橡胶、棕榈油和椰子')],avoidTerms:['热带雨林'],explain:'共同线索指向西亚；卧底来自东南亚。二者都是交通位置重要区域，但资源和气候差异鲜明。',source:`${sourceMap['西亚']}；${sourceMap['东南亚']}`},
+      {id:'asia-wa-in-10',mode:'亚洲',level:'进阶题',home:'西亚',spy:'印度',homeClues:[k('三洲五海之地'),k('波斯湾'),k('贫乏的水资源'),s('采用滴灌发展节水农业'),s('石油大量输往东亚、欧洲和北美')],spyClues:[k('恒河平原'),k('德干高原'),k('服务外包'),s('雨季盛行西南季风')],avoidTerms:['南亚面积最大'],explain:'共同对象是西亚；卧底来自印度，重点区分干旱石油区与热带季风人口大国。',source:`${sourceMap['西亚']}；${sourceMap['印度']}`},
+      {id:'asia-jp-sea-11',mode:'亚洲',level:'进阶题',home:'日本',spy:'东南亚',homeClues:[k('四大岛'),k('富士山'),k('人口老龄化'),s('工业集中在太平洋和濑户内海沿岸'),s('大量进口工业原料和燃料')],spyClues:[k('马六甲海峡'),k('中南半岛'),k('马来群岛'),s('山河相间，纵列分布')],avoidTerms:['优良港湾','稻米出口'],explain:'共同对象是日本；卧底来自东南亚。本题不用“优良港湾”或“稻米出口”作卧底，避免港口和稻作线索泛化。',source:`${sourceMap['日本']}；${sourceMap['东南亚']}`},
+      {id:'asia-ru-in-12',mode:'亚洲',level:'挑战题',home:'俄罗斯',spy:'印度',homeClues:[k('世界陆地面积最大的国家'),k('世界能源大国'),k('西伯利亚大铁路'),s('耕地集中在西南部和南部'),s('铁路以莫斯科为中心呈放射状')],spyClues:[k('恒河平原'),k('德干高原'),k('服务外包'),s('季风不稳定，水旱灾害频发')],avoidTerms:['北极地区'],explain:'共同对象是俄罗斯；卧底来自印度。比较资源交通大国与热带季风、服务外包特征，答案唯一。',source:`${sourceMap['俄罗斯']}；${sourceMap['印度']}`},
+
+      {id:'eaa-wa-ssa-01',mode:'欧非澳',level:'挑战题',home:'西亚',spy:'撒哈拉以南非洲',homeClues:[k('世界石油宝库'),k('贫乏的水资源'),k('霍尔木兹海峡'),s('气候干燥，河流稀少'),s('海水淡化扩大淡水供应')],spyClues:[k('热带草原广布'),k('猴面包树'),k('人口粮食环境'),s('旱灾影响粮食生产')],avoidTerms:['非洲'],explain:'共同对象是西亚；卧底来自撒哈拉以南非洲。两者都面临发展与环境问题，但资源、气候和人口粮食问题不同。',source:`${sourceMap['西亚']}；${sourceMap['撒哈拉以南非洲']}`},
+      {id:'eaa-wa-we-02',mode:'欧非澳',level:'基础题',home:'西亚',spy:'欧洲西部',homeClues:[k('三洲五海之地'),k('波斯湾'),k('热带沙漠'),s('石油集中在波斯湾及其沿岸'),s('采用滴灌发展节水农业')],spyClues:[k('温带海洋性气候'),k('牧草是绿色金子'),k('繁荣的旅游业'),s('气候终年温和湿润')],avoidTerms:['中东'],explain:'共同线索指向西亚；卧底来自欧洲西部，二者在气候、农业和产业特征上差异明显。',source:`${sourceMap['西亚']}；${sourceMap['欧洲西部']}`},
+      {id:'eaa-we-au-03',mode:'欧非澳',level:'挑战题',home:'欧洲西部',spy:'澳大利亚',homeClues:[k('发达国家集中'),k('温带海洋性气候'),k('牧草是绿色金子'),s('多汁牧草适合牛羊生长'),s('畜牧业机械化、自动化程度高')],spyClues:[k('独占一个大陆'),k('活化石博物馆'),k('坐在矿车上'),s('人口和城市集中在东南沿海')],avoidTerms:['畜牧业发达'],explain:'共同对象是欧洲西部；卧底来自澳大利亚。二者都可涉及畜牧业，但位置、动物、矿业和人口分布明显不同。',source:`${sourceMap['欧洲西部']}；${sourceMap['澳大利亚']}`},
+      {id:'eaa-we-ssa-04',mode:'欧非澳',level:'基础题',home:'欧洲西部',spy:'撒哈拉以南非洲',homeClues:[k('发达国家集中'),k('最早工业化地区'),k('温带海洋性气候'),s('畜牧业机械化、自动化程度高'),s('繁荣的旅游业')],spyClues:[k('热带草原广布'),k('猴面包树'),k('人口粮食环境'),s('毁林开荒和过度放牧加剧荒漠化')],avoidTerms:['非洲'],explain:'共同线索指向欧洲西部；卧底来自撒哈拉以南非洲，重点区分发达经济区与热带草原发展问题。',source:`${sourceMap['欧洲西部']}；${sourceMap['撒哈拉以南非洲']}`},
+      {id:'eaa-ssa-br-05',mode:'欧非澳',level:'挑战题',home:'撒哈拉以南非洲',spy:'巴西',homeClues:[k('热带草原广布'),k('猴面包树'),k('人口粮食环境'),s('人口快速增长加剧粮食问题'),s('毁林开荒和过度放牧加剧荒漠化')],spyClues:[k('桑巴舞'),k('咖啡王国'),s('西北分布世界最大的热带雨林平原'),s('东南沿海分布重要工业中心')],avoidTerms:['热带雨林'],explain:'共同对象是撒哈拉以南非洲；卧底来自巴西。本题不用单独的“热带雨林”作卧底，避免热带区域间误判。',source:`${sourceMap['撒哈拉以南非洲']}；${sourceMap['巴西']}`},
+      {id:'eaa-ssa-au-06',mode:'欧非澳',level:'进阶题',home:'撒哈拉以南非洲',spy:'澳大利亚',homeClues:[k('热带草原广布'),k('干湿两季'),k('荒漠南缘绿化带'),s('旱灾影响粮食生产'),s('人口快速增长加剧粮食问题')],spyClues:[k('大分水岭'),k('大堡礁'),k('活化石博物馆'),s('矿产丰富且开采机械化')],avoidTerms:['非洲'],explain:'共同线索指向撒哈拉以南非洲；卧底来自澳大利亚，二者在自然环境和经济称号上有明显差别。',source:`${sourceMap['撒哈拉以南非洲']}；${sourceMap['澳大利亚']}`},
+      {id:'eaa-au-br-07',mode:'欧非澳',level:'挑战题',home:'澳大利亚',spy:'巴西',homeClues:[k('独占一个大陆'),k('活化石博物馆'),k('骑在羊背上'),k('坐在矿车上'),s('人口和城市集中在东南沿海')],spyClues:[k('桑巴舞'),k('咖啡王国'),s('西北分布世界最大的热带雨林平原'),s('发展民用飞机和生物燃料')],avoidTerms:['热带雨林'],explain:'共同对象是澳大利亚；卧底来自巴西。两者都在南半球且资源丰富，但特有动物、农牧业称号和文化产业不同。',source:`${sourceMap['澳大利亚']}；${sourceMap['巴西']}`},
+      {id:'eaa-au-we-08',mode:'欧非澳',level:'基础题',home:'澳大利亚',spy:'欧洲西部',homeClues:[k('三大地形区'),k('大分水岭'),k('大堡礁'),s('地势低平，气候炎热干燥'),s('袋鼠、考拉等特有动物多')],spyClues:[k('温带海洋性气候'),k('牧草是绿色金子'),s('气候终年温和湿润'),s('地中海沿岸种植油橄榄')],avoidTerms:['畜牧业发达'],explain:'共同对象是澳大利亚；卧底来自欧洲西部，重点区分独占大陆和温和湿润的发达地区。',source:`${sourceMap['澳大利亚']}；${sourceMap['欧洲西部']}`},
+      {id:'eaa-we-wa-09',mode:'欧非澳',level:'进阶题',home:'欧洲西部',spy:'西亚',homeClues:[k('发达国家集中'),k('巴黎盆地'),k('繁荣的旅游业'),s('气候终年温和湿润'),s('多汁牧草适合牛羊生长')],spyClues:[k('霍尔木兹海峡'),k('世界石油宝库'),k('热带沙漠'),s('气候干燥，河流稀少')],avoidTerms:['中东'],explain:'共同对象是欧洲西部；卧底来自西亚，区分海洋性气候畜牧业与干旱石油区。',source:`${sourceMap['欧洲西部']}；${sourceMap['西亚']}`},
+      {id:'eaa-au-ssa-10',mode:'欧非澳',level:'热身题',home:'澳大利亚',spy:'撒哈拉以南非洲',homeClues:[k('独占一个大陆'),k('大堡礁'),k('活化石博物馆'),k('堪培拉'),s('服务业已成为经济支柱')],spyClues:[k('猴面包树'),k('人口粮食环境'),k('荒漠南缘绿化带'),s('旱灾影响粮食生产')],avoidTerms:['非洲'],explain:'共同线索指向澳大利亚；卧底来自撒哈拉以南非洲，排他性主要来自特有动物、城市与人口粮食环境问题。',source:`${sourceMap['澳大利亚']}；${sourceMap['撒哈拉以南非洲']}`},
+
+      {id:'amp-us-br-01',mode:'美洲极地',level:'挑战题',home:'美国',spy:'巴西',homeClues:[k('农业地区专门化'),k('硅谷'),k('高技术产业'),k('资源消耗大国'),s('形成小麦区、玉米带和乳畜带')],spyClues:[k('桑巴舞'),k('咖啡王国'),s('西北分布世界最大的热带雨林平原'),s('发展民用飞机和生物燃料')],avoidTerms:['热带雨林'],explain:'共同对象是美国；卧底来自巴西。两国都面积大、农业重要，但高技术、农业带和文化产业特征不同。',source:`${sourceMap['美国']}；${sourceMap['巴西']}`},
+      {id:'amp-us-au-02',mode:'美洲极地',level:'基础题',home:'美国',spy:'澳大利亚',homeClues:[k('移民国家'),k('农业地区专门化'),k('硅谷'),s('中部平原面积广大'),s('大量进口资源和高耗资源产品')],spyClues:[k('独占一个大陆'),k('活化石博物馆'),k('坐在矿车上'),s('人口和城市集中在东南沿海')],avoidTerms:['北极地区'],explain:'共同对象是美国；卧底来自澳大利亚，二者在农业、资源和人口城市分布上有清楚差异。',source:`${sourceMap['美国']}；${sourceMap['澳大利亚']}`},
+      {id:'amp-br-us-03',mode:'美洲极地',level:'基础题',home:'巴西',spy:'美国',homeClues:[k('南美洲面积最大的国家'),k('桑巴舞'),k('咖啡王国'),s('东南沿海分布重要工业中心'),s('发展民用飞机和生物燃料')],spyClues:[k('硅谷'),k('农业地区专门化'),k('资源消耗大国'),s('形成小麦区、玉米带和乳畜带')],avoidTerms:['热带雨林'],explain:'共同线索指向巴西；卧底来自美国，区分南美文化农业大国与高技术、农业专门化国家。',source:`${sourceMap['巴西']}；${sourceMap['美国']}`},
+      {id:'amp-br-sea-04',mode:'美洲极地',level:'挑战题',home:'巴西',spy:'东南亚',homeClues:[k('桑巴舞'),k('咖啡王国'),k('狂欢节'),s('西北分布世界最大的热带雨林平原'),s('东南沿海分布重要工业中心')],spyClues:[k('马六甲海峡'),k('中南半岛'),k('马来群岛'),s('山河相间，纵列分布')],avoidTerms:['热带雨林'],explain:'共同对象是巴西；卧底来自东南亚。本题不使用“热带雨林”作卧底，避免两个热带区域都说得通。',source:`${sourceMap['巴西']}；${sourceMap['东南亚']}`},
+      {id:'amp-antarctic-arctic-05',mode:'美洲极地',level:'热身题',home:'南极地区',spy:'北极地区',homeClues:[k('企鹅'),k('白色荒漠'),k('风库'),s('主体是被厚冰覆盖的大陆'),s('没有常住居民')],spyClues:[k('冰原巨熊'),k('黄河站'),k('海洋型极地'),s('中心是一片被大陆环绕的海洋')],avoidTerms:['有居民长期生活'],explain:'共同对象是南极地区；卧底来自北极地区。二者同属极地，但陆地主体与海洋主体、代表动物不同。',source:sourceMap['极地地区']},
+      {id:'amp-arctic-antarctic-06',mode:'美洲极地',level:'基础题',home:'北极地区',spy:'南极地区',homeClues:[k('冰原巨熊'),k('黄河站'),k('海洋型极地'),k('海冰广布'),s('中心是一片被大陆环绕的海洋')],spyClues:[k('企鹅'),k('白色荒漠'),k('风库'),s('主体是被厚冰覆盖的大陆')],avoidTerms:['生态脆弱','全球变暖'],explain:'共同线索指向北极地区；卧底来自南极地区。重点辨析海洋型极地与大陆型极地。',source:sourceMap['极地地区']},
+      {id:'amp-antarctic-br-07',mode:'美洲极地',level:'挑战题',home:'南极地区',spy:'巴西',homeClues:[k('企鹅'),k('白色荒漠'),k('风库'),s('主体是被厚冰覆盖的大陆'),s('没有常住居民')],spyClues:[k('桑巴舞'),k('咖啡王国'),s('西北分布世界最大的热带雨林平原'),s('东南沿海分布重要工业中心')],avoidTerms:['全球变暖','生态脆弱'],explain:'共同对象是南极地区；卧底来自巴西。极寒大陆与热带文化农业大国差异明显。',source:`${sourceMap['极地地区']}；${sourceMap['巴西']}`},
+      {id:'amp-arctic-au-08',mode:'美洲极地',level:'挑战题',home:'北极地区',spy:'澳大利亚',homeClues:[k('冰原巨熊'),k('黄河站'),k('海洋型极地'),k('海冰广布'),s('中心是一片被大陆环绕的海洋')],spyClues:[k('独占一个大陆'),k('大分水岭'),k('大堡礁'),k('活化石博物馆')],avoidTerms:['有居民长期生活','气候寒冷'],explain:'共同对象是北极地区；卧底来自澳大利亚。海洋型极地与独占大陆、特有生物区域差异清晰。',source:`${sourceMap['极地地区']}；${sourceMap['澳大利亚']}`},
+      {id:'amp-us-ru-09',mode:'美洲极地',level:'进阶题',home:'美国',spy:'俄罗斯',homeClues:[k('农业地区专门化'),k('硅谷'),k('高技术产业'),s('农业人口少但生产规模大'),s('人均资源消耗远高于世界平均')],spyClues:[k('世界能源大国'),k('西伯利亚大铁路'),s('铁路以莫斯科为中心呈放射状'),s('油气主要依靠管道运输')],avoidTerms:['北极地区'],explain:'共同对象是美国；卧底来自俄罗斯。重点比较农业、高技术、资源和交通，避免与北极地区空间混配。',source:`${sourceMap['美国']}；${sourceMap['俄罗斯']}`},
+      {id:'amp-br-ssa-10',mode:'美洲极地',level:'挑战题',home:'巴西',spy:'撒哈拉以南非洲',homeClues:[k('桑巴舞'),k('咖啡王国'),k('狂欢节'),s('东南沿海分布重要工业中心'),s('发展民用飞机和生物燃料')],spyClues:[k('热带草原广布'),k('猴面包树'),k('人口粮食环境'),s('毁林开荒和过度放牧加剧荒漠化')],avoidTerms:['热带雨林'],explain:'共同对象是巴西；卧底来自撒哈拉以南非洲。本题区分热带文化产业国家和热带草原发展问题区域。',source:`${sourceMap['巴西']}；${sourceMap['撒哈拉以南非洲']}`}
+    ];
+
+    /* 难度分层：热身偏典型关键词，基础题均衡，进阶题增加描述，挑战题使用更细的描述型干扰。 */
+    function rotateTake(items,start,count){
+      if(!items.length) return [];
+      return Array.from({length:Math.min(count,items.length)},(_,i)=>items[(start+i)%items.length]);
+    }
+
+    function inferClueDimension(region,text,style='short'){
+      const rules=[
+        ['科学考察',['科考','考察','黄河站','实验室','建站']],
+        ['典型称号',['岛国','宝库','绿色金子','活化石','骑在羊背上','坐在矿车上','世界陆地面积最大的国家','世界人口大国','世界能源大国','咖啡王国','资源消耗大国','十字路口','海上生命线']],
+        ['人口城市',['人口','老龄化','移民','城市','常住居民','劳动力','首都']],
+        ['交通贸易',['海运','港湾','码头','海峡','班列','管道','运输','出口','进口','贸易','通道']],
+        ['环境发展',['荒漠化','资源消耗','全球气候','气候变化','水旱灾害','转型','对外依赖','淡化','滴灌','生态','开发','保护']],
+        ['资源能源',['石油','天然气','能源','矿产','资源','铁矿','煤','油气']],
+        ['农业',['水稻','小麦','稻米','牧草','牛羊','乳制品','橡胶','棕榈油','椰子','油橄榄','咖啡','蔗糖','大豆','耕地','牧羊','农业','粮食','作物','生物燃料']],
+        ['工业',['工业','高技术','硅谷','航空航天','核技术','民用飞机','加工','机械化','自动化','服务外包','服务业']],
+        ['文化旅游',['温泉','桑巴舞','狂欢节','旅游','企鹅','考拉','袋鼠','富士山','文化']],
+        ['地形气候',['气候','季风','雨林','草原','高原','平原','山地','丘陵','山脉','地势','海岸线','火山','地震','寒冷','高温','干湿','降水','地形','大陆']],
+        ['位置范围',['亚洲','欧洲','北美洲','南美洲','大洋洲','太平洋','大西洋','东部','西部','南部','北部','中部','沿海','横跨','位于','地处','联系亚、欧、非三洲','沟通两大洋','沟通东西方海运']]
+      ];
+      for(const [dimension,keys] of rules){
+        if(keys.some(key=>text.includes(key))) return dimension;
+      }
+      return style==='keyword'?'典型称号':'地形气候';
+    }
+    function decorateClue(region,clue){
+      return {...clue,dimension:clue.dimension||inferClueDimension(region,clue.text,clue.style)};
+    }
+    function decoratePool(region,pool){
+      return pool.map(clue=>decorateClue(region,clue));
+    }
+    function isPolarAlias(region){
+      return polarRegionSet.has(region);
+    }
+    function isPolarContrastPair(home,spy){
+      return isPolarAlias(home) && isPolarAlias(spy) && home!==spy;
+    }
+    function isManualAllowedPolarPair(home,spy){
+      return manualAllowedPolarPairs.has(`${home}|${spy}`);
+    }
+    function isPolarMixedPair(home,spy){
+      const homeIsPolar=isPolarAlias(home), spyIsPolar=isPolarAlias(spy);
+      return (homeIsPolar || spyIsPolar) && !(homeIsPolar && spyIsPolar);
+    }
+    function isValidPair(home,spy,mode='auto'){
+      if(!home || !spy || home===spy) return false;
+      if(invalidSpyPairs.has(`${home}|${spy}`)) return false;
+      const homeIsPolar=isPolarAlias(home), spyIsPolar=isPolarAlias(spy);
+      if(homeIsPolar || spyIsPolar){
+        if(homeIsPolar && spyIsPolar) return true;
+        return mode==='manual' && isManualAllowedPolarPair(home,spy);
+      }
+      return true;
+    }
+    function isNonExclusiveSpyClue(clue){
+      const text=typeof clue==='string'?clue:(clue&&clue.text)||'';
+      return nonExclusiveSpyCluePatterns.some(pattern=>text.includes(pattern));
+    }
+    function isAllowedSpyClueForPair(home,spy,clue){
+      if(isPolarContrastPair(home,spy)) return true;
+      return !isNonExclusiveSpyClue(clue);
+    }
+    function filterSpyCluesForPair(home,spy,pool){
+      return pool.filter(clue=>isAllowedSpyClueForPair(home,spy,clue));
+    }
+    function getDisplayHome(round){
+      return round.home==='极地地区' ? '南极地区' : round.home;
+    }
+    function getDisplaySpy(round){
+      return round.spy==='极地地区' ? '北极地区' : round.spy;
+    }
+
+    function createRoundFromTemplate(template,index=0){
+      return {
+        ...template,
+        id:template.id||`template-${index+1}`,
+        unit:unitMap[template.home],
+        displayUnit:modeLabelMap[template.mode]||template.mode,
+        region:template.home,
+        avoidTerms:Array.isArray(template.avoidTerms)?template.avoidTerms:[],
+        homeClues:decoratePool(template.home,template.homeClues||[]),
+        spyClues:decoratePool(template.spy,template.spyClues||[]),
+        templateId:template.id||`template-${index+1}`
+      };
+    }
+    const rounds=roundTemplates.map(createRoundFromTemplate);
+    const roundRegistry=new Map(rounds.map(round=>[round.id,round]));
+
+    const letters = ['A','B','C','D'];
+    const $ = selector => document.querySelector(selector);
+    let selectedMode='all', activeMode='all', selectedTimer='none', order=[], index=0, score=0, selected=null, answered=false, current=null, wrongRounds=[], bankIsValid=false;
+    let timerInterval=null, elapsedSeconds=0, remainingSeconds=300, timedOut=false, answeredCount=0;
+    let mistakeBank = loadMistakeBank();
+    let mistakeRoundStore = loadMistakeRoundStore();
+    let clueSessionState = createEmptyClueSessionState();
+    const highIdentityClues=new Set(['猴面包树','马六甲海峡','霍尔木兹海峡','硅谷','咖啡王国','桑巴舞','白色荒漠','黄河站','企鹅','冰原巨熊','骑在羊背上','坐在矿车上','富士山','苏伊士运河','亚欧大陆桥','世界石油宝库','牧草是绿色金子','活化石博物馆']);
+    let usedClueTextsThisPage = new Set();
+    let usedHighIdentityCluesThisPage = new Set();
+    let usedClueCountsThisPage = {};
+    let usedCombinationKeysThisPage = new Set();
+    let classSessionState = createClassSessionState();
+    let soundEnabled = loadSoundPreference();
+    let audioContext = null;
+    const uploadedSoundConfig={
+      click:{src:'assets/sounds/click.mp3',volume:.38},
+      select:{src:'assets/sounds/select.mp3',volume:.4},
+      correct:{src:'assets/sounds/correct.mp3',volume:.45},
+      wrong:{src:'assets/sounds/wrong.mp3',volume:.38},
+      finish:{src:'assets/sounds/finish.mp3',volume:.45},
+      perfect:{src:'assets/sounds/perfect.mp3',volume:.5}
+    };
+    const uploadedSoundPlayers={};
+    let earlyClickAt=0;
+
+    function loadSoundPreference(){
+      try { return localStorage.getItem('geoSpySoundEnabled')!=='false'; }
+      catch(error){ return true; }
+    }
+    function saveSoundPreference(){
+      try { localStorage.setItem('geoSpySoundEnabled',String(soundEnabled)); }
+      catch(error){ /* 本地存储不可用时仍允许本次页面内切换。 */ }
+    }
+    function updateSoundToggle(){
+      const button=$('#soundToggle');
+      button.textContent=soundEnabled?'🔊 声效开':'🔇 声效关';
+      button.setAttribute('aria-pressed',String(soundEnabled));
+      button.title=soundEnabled?'关闭课堂声效':'开启课堂声效';
+    }
+    function scheduleTone(context,{frequency,start=0,duration=.1,volume=.04,type='sine',endFrequency=frequency}){
+      const oscillator=context.createOscillator(), gain=context.createGain();
+      const begins=context.currentTime+start, ends=begins+duration;
+      oscillator.type=type;
+      oscillator.frequency.setValueAtTime(frequency,begins);
+      if(endFrequency!==frequency) oscillator.frequency.exponentialRampToValueAtTime(endFrequency,ends);
+      gain.gain.setValueAtTime(.0001,begins);
+      gain.gain.exponentialRampToValueAtTime(volume,begins+.012);
+      gain.gain.exponentialRampToValueAtTime(.0001,ends);
+      oscillator.connect(gain); gain.connect(context.destination);
+      oscillator.start(begins); oscillator.stop(ends+.02);
+    }
+    function stopUploadedSounds(){
+      Object.values(uploadedSoundPlayers).forEach(audio=>{
+        audio.pause();
+        try { audio.currentTime=0; } catch(error){}
+      });
+    }
+    function preloadUploadedSounds(){
+      if(typeof Audio==='undefined') return;
+      Object.entries(uploadedSoundConfig).forEach(([type,config])=>{
+        try {
+          const audio=new Audio(config.src);
+          audio.preload='auto'; audio.volume=config.volume; audio.load();
+          uploadedSoundPlayers[type]=audio;
+        } catch(error){ /* 预加载失败时首次播放仍会再次尝试。 */ }
+      });
+    }
+    function playUploadedSound(type){
+      const config=uploadedSoundConfig[type];
+      if(!config || typeof Audio==='undefined') return false;
+      try {
+        stopUploadedSounds();
+        const audio=uploadedSoundPlayers[type]||(uploadedSoundPlayers[type]=new Audio(config.src));
+        audio.preload='auto'; audio.volume=config.volume; audio.currentTime=0;
+        const playback=audio.play();
+        if(playback && typeof playback.catch==='function'){
+          playback.catch(()=>{
+            if(soundEnabled) playSynthSound(type);
+          });
+        }
+        return true;
+      } catch(error){ return false; }
+    }
+    function playSynthSound(type){
+      const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+      if(!AudioContextClass) return;
+      try {
+        if(!audioContext || audioContext.state==='closed') audioContext=new AudioContextClass();
+        const emit=()=>{
+          if(!audioContext || audioContext.state==='closed') return;
+          const tones={
+            click:[{frequency:440,duration:.08,volume:.028,type:'triangle',endFrequency:520}],
+            select:[{frequency:620,duration:.11,volume:.038,type:'sine',endFrequency:760}],
+            correct:[
+              {frequency:660,duration:.13,volume:.048,type:'triangle'},
+              {frequency:880,start:.1,duration:.15,volume:.052,type:'triangle'},
+              {frequency:1046,start:.22,duration:.2,volume:.055,type:'sine'}
+            ],
+            wrong:[
+              {frequency:250,duration:.12,volume:.035,type:'triangle',endFrequency:205},
+              {frequency:190,start:.11,duration:.13,volume:.03,type:'triangle',endFrequency:165}
+            ],
+            finish:[
+              {frequency:523,duration:.14,volume:.043,type:'triangle'},
+              {frequency:659,start:.11,duration:.15,volume:.047,type:'triangle'},
+              {frequency:784,start:.23,duration:.2,volume:.052,type:'sine'}
+            ],
+            tick:[{frequency:900,duration:.08,volume:.016,type:'sine',endFrequency:820}]
+          };
+          (tones[type]||[]).forEach(tone=>scheduleTone(audioContext,tone));
+        };
+        if(audioContext.state==='suspended') Promise.resolve(audioContext.resume()).then(emit).catch(()=>{});
+        else emit();
+      } catch(error){ /* Web Audio 不可用或被浏览器限制时静默降级。 */ }
+    }
+    function playSound(type){
+      if(!soundEnabled) return;
+      if(uploadedSoundConfig[type] && playUploadedSound(type)) return;
+      playSynthSound(type);
+    }
+    function playInterfaceClick(){
+      const now=performance.now();
+      if(earlyClickAt && now-earlyClickAt<900){
+        earlyClickAt=0;
+        return;
+      }
+      playSound('click');
+    }
+    function shouldPlayEarlyClick(target){
+      if(!(target instanceof Element) || target.closest('#soundToggle')) return false;
+      if(target.closest('#actionBtn')) return answered;
+      return Boolean(target.closest('.mode-btn,.timer-btn,#startBtn,#restartBtn,#retryWrongBtn,#homeBtn,#playHomeBtn,#switchBankBtn,#restartRoundBtn,.switch'));
+    }
+    function toggleSound(){
+      soundEnabled=!soundEnabled;
+      saveSoundPreference(); updateSoundToggle();
+      if(soundEnabled) playSound('click');
+      else {
+        stopUploadedSounds();
+        if(audioContext && audioContext.state==='running') Promise.resolve(audioContext.suspend()).catch(()=>{});
+      }
+    }
+
+    /* Fisher-Yates：返回新数组，题序和选项序都使用同一可靠洗牌。 */
+    function shuffle(items){
+      const result=[...items];
+      for(let i=result.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [result[i],result[j]]=[result[j],result[i]];
+      }
+      return result;
+    }
+    function sampleOne(items){
+      return items[Math.floor(Math.random()*items.length)];
+    }
+    function getTemplatePoolForMode(mode){
+      if(mode==='all') return rounds;
+      if(mode==='wrong') return getWrongRoundPool();
+      return rounds.filter(round=>round.mode===mode);
+    }
+    function getModeRoundCount(mode=selectedMode){
+      if(mode==='wrong') return Math.min(10,getWrongRoundPool().length);
+      return bankIsValid?Math.min(10,getTemplatePoolForMode(mode).length):0;
+    }
+    /* 出题入口只读取 roundTemplates；不再保留运行时 home/spy 自动组合。 */
+    function createGlobalRandomRounds(count=10){
+      return shuffle(getTemplatePoolForMode('all')).slice(0,count).map(cloneRound);
+    }
+    function createTopicRounds(mode,count=10){
+      const pool=getTemplatePoolForMode(mode);
+      const picked=shuffle(pool).slice(0,count).map(cloneRound);
+      if(picked.length<count) console.warn(`[${mode}] 模板数量不足，本轮只生成 ${picked.length} 题。`);
+      return picked;
+    }
+    function buildRoundSetForMode(mode,count=10){
+      if(mode==='all') return createGlobalRandomRounds(count);
+      if(mode==='wrong') return getWrongRoundPool().slice(0,count);
+      return createTopicRounds(mode,count);
+    }
+    function countDimensions(clues){
+      return clues.reduce((map,clue)=>{
+        map[clue.dimension]=(map[clue.dimension]||0)+1;
+        return map;
+      },{});
+    }
+    function createEmptyClueSessionState(){
+      return {usedTexts:new Set(),usedByRegion:{},termCounts:{},textCounts:{},warnedTerms:new Set(),repeatedWarnings:[]};
+    }
+    function createClassSessionState(){
+      return {
+        usedTexts:usedClueTextsThisPage,
+        usedHighIdentityClues:usedHighIdentityCluesThisPage,
+        textCounts:usedClueCountsThisPage,
+        warnedShortage:new Set(),
+        warnedRepeats:new Set()
+      };
+    }
+    function createCombinationKey(round,entries){
+      const home=round.home;
+      const spy=round.spy;
+      const clueTexts=entries.map(entry=>entry.text).sort();
+      return `${home}__${spy}__${clueTexts.join('|')}`;
+    }
+    function warnCombinationShortage(round,reason){
+      const key=`combination|${round.id}|${reason}`;
+      if(classSessionState.warnedShortage.has(key)) return;
+      classSessionState.warnedShortage.add(key);
+      console.warn(`[课堂会话题目组合去重] ${round.id} ${reason}`);
+    }
+    function commitEntriesWithCombinationKey(round,entries,sessionState,options={}){
+      const key=createCombinationKey(round,entries);
+      if(!options.allowUsedCombination && usedCombinationKeysThisPage.has(key)) return false;
+      if(options.allowUsedCombination && usedCombinationKeysThisPage.has(key)){
+        console.warn(`[课堂会话题目组合重复兜底] ${round.id} 题库容量不足，已重复使用一个四线索组合。`);
+      }
+      usedCombinationKeysThisPage.add(key);
+      commitClueSessionEntries(entries,round,sessionState,options);
+      return true;
+    }
+    function isHighIdentityClue(clue){
+      return clue && clue.style==='keyword';
+    }
+    function getHighIdentityKey(text=''){
+      return [...highIdentityClues].find(term=>text.includes(term))||'';
+    }
+    function getClassSessionCluePriority(clue){
+      const identity=getHighIdentityKey(clue.text);
+      const textUsed=classSessionState.usedTexts.has(clue.text);
+      const identityUsed=identity && classSessionState.usedHighIdentityClues.has(identity);
+      if(!textUsed && !identityUsed) return 0;
+      if(clue.style==='short' && !identity) return 1;
+      if(!identityUsed) return 2;
+      return 3;
+    }
+    function warnClassSessionShortage(round,role,reason){
+      const key=`${round.id}|${role}|${reason}`;
+      if(classSessionState.warnedShortage.has(key)) return;
+      classSessionState.warnedShortage.add(key);
+      console.warn(`[课堂会话线索去重] ${round.id} ${role} 可用新线索不足，${reason}。`);
+    }
+    function pickCluesWithoutSessionRepeat(pool,round,role,relaxLevel=0,minNeeded=1){
+      if(!Array.isArray(pool) || !pool.length) return [];
+      const fresh=pool.filter(clue=>{
+        if(classSessionState.usedTexts.has(clue.text)) return false;
+        const identityKey=getHighIdentityKey(clue.text);
+        return !identityKey || !classSessionState.usedHighIdentityClues.has(identityKey);
+      });
+      if(fresh.length>=minNeeded) return fresh;
+      warnClassSessionShortage(round,role,'本页未出现过的线索已不足');
+      if(relaxLevel===0) return fresh;
+      return [...pool].sort((a,b)=>{
+        const aTextUsed=classSessionState.usedTexts.has(a.text);
+        const bTextUsed=classSessionState.usedTexts.has(b.text);
+        const aIdentity=getHighIdentityKey(a.text);
+        const bIdentity=getHighIdentityKey(b.text);
+        const aIdentityUsed=aIdentity && classSessionState.usedHighIdentityClues.has(aIdentity);
+        const bIdentityUsed=bIdentity && classSessionState.usedHighIdentityClues.has(bIdentity);
+        const scoreDiff=getClassSessionCluePriority(a)-getClassSessionCluePriority(b);
+        if(scoreDiff) return scoreDiff;
+        const countDiff=(classSessionState.textCounts[a.text]||0)-(classSessionState.textCounts[b.text]||0);
+        if(countDiff) return countDiff;
+        if(aTextUsed!==bTextUsed) return aTextUsed?1:-1;
+        if(!!aIdentityUsed!==!!bIdentityUsed) return aIdentityUsed?1:-1;
+        return 0;
+      });
+    }
+    function commitClassSessionEntries(entries,round){
+      entries.forEach(entry=>{
+        const previous=classSessionState.textCounts[entry.text]||0;
+        classSessionState.textCounts[entry.text]=previous+1;
+        if(previous>0){
+          const key=`text|${entry.text}`;
+          if(!classSessionState.warnedRepeats.has(key)){
+            classSessionState.warnedRepeats.add(key);
+            console.warn(`[课堂会话线索重复] ${entry.text} 已在本次网页打开期间出现过，本次为第 ${previous+1} 次。`);
+          }
+        }
+        classSessionState.usedTexts.add(entry.text);
+        const identityKey=getHighIdentityKey(entry.text);
+        if(identityKey){
+          if(classSessionState.usedHighIdentityClues.has(identityKey)){
+            const key=`identity|${identityKey}`;
+            if(!classSessionState.warnedRepeats.has(key)){
+              classSessionState.warnedRepeats.add(key);
+              console.warn(`[课堂会话高辨识线索重复] ${identityKey} 已在本次网页打开期间出现过。`);
+            }
+          }
+          classSessionState.usedHighIdentityClues.add(identityKey);
+        }
+      });
+    }
+    function applyTemplateAvoidTerms(round,pool){
+      const terms=Array.isArray(round.avoidTerms)?round.avoidTerms.filter(Boolean):[];
+      if(!terms.length) return pool;
+      return pool.filter(clue=>!terms.some(term=>clue.text.includes(term)));
+    }
+    function getClueSessionPool(pool,sessionState,relaxLevel=0){
+      if(!sessionState) return pool;
+      return pool.filter(clue=>{
+        const used=sessionState.usedTexts.has(clue.text);
+        if(!used) return true;
+        if(relaxLevel===0) return false;
+        if(relaxLevel===1) return clue.style==='short';
+        if(relaxLevel===2) return !isHighIdentityClue(clue);
+        return true;
+      });
+    }
+    function getCandidateClueSessionPool(round,role,sessionState,relaxLevel=0){
+      const rawPool=role==='home'?round.homeClues:round.spyClues;
+      const pool=applyTemplateAvoidTerms(round,rawPool);
+      const templatePool=getClueSessionPool(pool,sessionState,relaxLevel);
+      const pairSafePool=role==='spy'?filterSpyCluesForPair(round.home,round.spy,templatePool):templatePool;
+      return pickCluesWithoutSessionRepeat(pairSafePool,round,role,relaxLevel,role==='home'?3:1);
+    }
+    function hasRepeatedKeyTerms(entries){
+      const counts={};
+      entries.forEach(entry=>{
+        riskyRepeatedTerms.forEach(term=>{
+          if(entry.text.includes(term)) counts[term]=(counts[term]||0)+1;
+        });
+      });
+      const repeated=Object.entries(counts).filter(([,count])=>count>=2).map(([term])=>term);
+      return {repeated,counts,hasRisk:repeated.length>0};
+    }
+    function hasDuplicateClueText(entries){
+      const counts=entries.reduce((map,entry)=>{
+        map[entry.text]=(map[entry.text]||0)+1;
+        return map;
+      },{});
+      const duplicated=Object.entries(counts).filter(([,count])=>count>1).map(([text])=>text);
+      return {duplicated,hasDuplicate:duplicated.length>0};
+    }
+    function getSessionRiskyTermOveruse(entries,sessionState,limit=2){
+      if(!sessionState) return [];
+      const nextCounts={...sessionState.termCounts};
+      const touchedTerms=new Set();
+      entries.forEach(entry=>{
+        riskyRepeatedTerms.forEach(term=>{
+          if(entry.text.includes(term)){
+            touchedTerms.add(term);
+            nextCounts[term]=(nextCounts[term]||0)+1;
+          }
+        });
+      });
+      return [...touchedTerms].filter(term=>nextCounts[term]>limit);
+    }
+    function commitClueSessionEntries(entries,round,sessionState,{allowRepeats=false}={}){
+      commitClassSessionEntries(entries,round);
+      if(!sessionState) return;
+      entries.forEach(entry=>{
+        const previousCount=sessionState.textCounts[entry.text]||0;
+        if(previousCount>0){
+          const message=`[本轮线索重复兜底] ${round.id} 使用了已出现线索：${entry.text}`;
+          sessionState.repeatedWarnings.push(message);
+          if(allowRepeats || isHighIdentityClue(entry)) console.warn(message);
+        }
+        sessionState.usedTexts.add(entry.text);
+        sessionState.textCounts[entry.text]=previousCount+1;
+        const region=entry.type==='spy'?round.spy:round.home;
+        if(!sessionState.usedByRegion[region]) sessionState.usedByRegion[region]=new Set();
+        sessionState.usedByRegion[region].add(entry.text);
+        riskyRepeatedTerms.forEach(term=>{
+          if(entry.text.includes(term)) sessionState.termCounts[term]=(sessionState.termCounts[term]||0)+1;
+        });
+      });
+      Object.entries(sessionState.termCounts).forEach(([term,count])=>{
+        if(count>1 && !sessionState.warnedTerms.has(term)){
+          sessionState.warnedTerms.add(term);
+          console.warn(`[本轮重复线索词] ${term} 出现 ${count} 次`);
+        }
+      });
+    }
+    function logClueSessionStats(sessionState){
+      if(!sessionState) return;
+      console.info(`[本轮线索使用统计] 共使用 ${sessionState.usedTexts.size} 条不同线索`);
+      console.info(`[课堂会话线索使用统计] 本次网页打开期间已使用 ${classSessionState.usedTexts.size} 条不同线索，其中高辨识度线索 ${classSessionState.usedHighIdentityClues.size} 条。`);
+      Object.entries(sessionState.textCounts).forEach(([text,count])=>{
+        if(count>1) console.warn(`[本轮重复线索] ${text} 出现 ${count} 次`);
+      });
+    }
+    function pickDistinctClue(pool,selected,preferredStyle=''){
+      const selectedDimensions=new Set(selected.map(clue=>clue.dimension));
+      const candidates=shuffle(pool.filter(clue=>!selected.includes(clue))).sort((a,b)=>getClassSessionCluePriority(a)-getClassSessionCluePriority(b));
+      const exact=candidates.filter(clue=>(!preferredStyle || clue.style===preferredStyle) && !selectedDimensions.has(clue.dimension));
+      const loose=candidates.filter(clue=>!preferredStyle || clue.style===preferredStyle);
+      return exact[0]||loose[0]||candidates[0]||null;
+    }
+    function pickSpyClue(homeClues,spyPool){
+      const homeDimensions=homeClues.map(clue=>clue.dimension);
+      const dimensionCounts=countDimensions(homeClues);
+      const candidates=shuffle(spyPool).sort((a,b)=>getClassSessionCluePriority(a)-getClassSessionCluePriority(b));
+      const matched=candidates.filter(clue=>homeDimensions.includes(clue.dimension));
+      const safeMatched=matched.filter(clue=>dimensionCounts[clue.dimension]!==homeClues.length);
+      const safeAny=candidates.filter(clue=>dimensionCounts[clue.dimension]!==homeClues.length);
+      return safeMatched[0]||matched[0]||safeAny[0]||candidates[0]||null;
+    }
+    function spreadEntriesByDimension(entries){
+      const remaining=shuffle(entries);
+      const arranged=[];
+      while(remaining.length){
+        const previous=arranged.at(-1);
+        const nextIndex=remaining.findIndex(entry=>!previous || entry.dimension!==previous.dimension);
+        const pickIndex=nextIndex===-1?0:nextIndex;
+        arranged.push(remaining.splice(pickIndex,1)[0]);
+      }
+      return arranged;
+    }
+    function uniqueCluesByText(pool,usedTexts=new Set()){
+      return shuffle(pool).filter(clue=>{
+        if(usedTexts.has(clue.text)) return false;
+        usedTexts.add(clue.text);
+        return true;
+      });
+    }
+
+    function getLeakCheckWords({region='',home='',spy=''}={}){
+      const words=new Set(forbiddenLeakWords);
+      [region,home,spy].forEach(name=>{
+        (dynamicLeakWordMap[name]||[]).forEach(word=>words.add(word));
+      });
+      return [...words].sort((a,b)=>b.length-a.length);
+    }
+    function findLeakWords(text,context={}){
+      if(typeof text!=='string' || !text.trim()) return [];
+      return getLeakCheckWords(context).filter(word=>text.includes(word));
+    }
+    function validateClueLeaks(banks,comparisons){
+      let valid=true, checked=0;
+      const inspect=(pool,label,context)=>{
+        if(!Array.isArray(pool)) return;
+        pool.forEach((clue,index)=>{
+          if(!clue || typeof clue.text!=='string') return;
+          checked++;
+          const leaks=findLeakWords(clue.text,context);
+          if(leaks.length){
+            valid=false;
+            console.error(`[题库泄题拦截] ${label}[${index}] 出现“${[...new Set(leaks)].join('、')}”：${clue.text}`);
+          }
+        });
+      };
+      Object.entries(banks).forEach(([region,bank])=>{
+        const context={region,home:region};
+        inspect(bank.keywords,`${region}.keywords`,context);
+        inspect(bank.descriptions,`${region}.descriptions`,context);
+        inspect(bank.spyClues,`${region}.spyClues`,context);
+      });
+      Object.entries(comparisons).forEach(([pair,comparison])=>{
+        const [home,spy]=pair.split('|');
+        inspect(comparison.home,`${pair}.home`,{region:home,home,spy});
+        inspect(comparison.spy,`${pair}.spy`,{region:spy,home,spy});
+      });
+      if(valid) console.info(`[题库防泄题校验通过] 已检查 ${checked} 条基础、卧底及挑战线索。`);
+      return valid;
+    }
+    function validateSpyExclusivity(banks,comparisons){
+      let valid=true, checked=0;
+      Object.entries(banks).forEach(([region,bank])=>{
+        if(isPolarAlias(region)) return;
+        (bank.spyClues||[]).forEach((clue,index)=>{
+          checked++;
+          if(isNonExclusiveSpyClue(clue)){
+            valid=false;
+            console.error(`[卧底线索不够排他] ${region}.spyClues[${index}]：${clue.text}`);
+          }
+        });
+      });
+      Object.entries(comparisons).forEach(([pair,comparison])=>{
+        const [home,spy]=pair.split('|');
+        if(isPolarMixedPair(home,spy)){
+          (comparison.home||[]).forEach((clue,index)=>{
+            checked++;
+            if(isNonExclusiveSpyClue(clue)){
+              valid=false;
+              console.error(`[人工极地挑战题共同线索不够排他] ${pair}.home[${index}]：${clue.text}`);
+            }
+          });
+        }
+        (comparison.spy||[]).forEach((clue,index)=>{
+          checked++;
+          if(!isAllowedSpyClueForPair(home,spy,clue)){
+            valid=false;
+            console.error(`[挑战题卧底线索不够排他] ${pair}.spy[${index}]：${clue.text}`);
+          }
+        });
+      });
+      if(valid) console.info(`[卧底线索排他性校验通过] 已检查 ${checked} 条卧底候选线索。`);
+      return valid;
+    }
+    function validateRoundTemplates(templates){
+      let valid=true;
+      const ids=new Set();
+      templates.forEach((template,index)=>{
+        const label=template.id||`第 ${index+1} 个模板`;
+        const errors=[];
+        ['id','mode','level','home','spy','explain','source'].forEach(key=>{
+          if(!template[key] || typeof template[key]!=='string') errors.push(`缺少 ${key}`);
+        });
+        if(ids.has(template.id)) errors.push(`id 重复：${template.id}`);
+        ids.add(template.id);
+        if(!['亚洲','欧非澳','美洲极地'].includes(template.mode)) errors.push(`mode 不在专题范围：${template.mode}`);
+        if(!levels.includes(template.level)) errors.push(`level 不合法：${template.level}`);
+        if(template.home===template.spy) errors.push('home 和 spy 不能相同');
+        const pairMode=template.level==='挑战题' && isManualAllowedPolarPair(template.home,template.spy)?'manual':'auto';
+        if(!isValidPair(template.home,template.spy,pairMode)) errors.push(`home/spy 配对不合法：${template.home}|${template.spy}`);
+        if(!Array.isArray(template.homeClues) || template.homeClues.length<3) errors.push('homeClues 至少 3 条');
+        if(!Array.isArray(template.spyClues) || template.spyClues.length<1) errors.push('spyClues 至少 1 条');
+        if(!Array.isArray(template.avoidTerms)) errors.push('avoidTerms 必须是数组');
+        const round=createRoundFromTemplate(template,index);
+        const usableHome=applyTemplateAvoidTerms(round,round.homeClues);
+        const usableSpy=filterSpyCluesForPair(round.home,round.spy,applyTemplateAvoidTerms(round,round.spyClues));
+        if(usableHome.length<3) errors.push(`避开 avoidTerms 后 homeClues 不足 3 条`);
+        if(usableSpy.length<1) errors.push(`避开 avoidTerms 后 spyClues 不足 1 条`);
+        const homeTexts=new Set(usableHome.map(clue=>clue.text));
+        const overlaps=usableSpy.filter(clue=>homeTexts.has(clue.text));
+        if(overlaps.length) errors.push(`home/spy 线索重复：${overlaps.map(clue=>clue.text).join('；')}`);
+        [...usableHome,...usableSpy].forEach((clue,clueIndex)=>{
+          const leaks=findLeakWords(clue.text,{region:template.home,home:template.home,spy:template.spy});
+          if(leaks.length) errors.push(`线索[${clueIndex}] 出现泄题词：${[...new Set(leaks)].join('、')}`);
+        });
+        if(errors.length){
+          valid=false;
+          console.error(`[人工题目模板校验失败] ${label}：${errors.join('；')}`,template);
+        }
+      });
+      ['亚洲','欧非澳','美洲极地'].forEach(mode=>{
+        const count=templates.filter(template=>template.mode===mode).length;
+        if(count<10){
+          valid=false;
+          console.error(`[专题模板不足] ${mode}：当前 ${count} 题，至少需要 10 题。`);
+        }
+      });
+      if(valid) console.info(`[人工题目模板校验通过] 共 ${templates.length} 道模板。`);
+      return valid;
+    }
+
+    /* 页面加载即体检题库；过长、泄题或结构错误都会报告，严重问题会阻止开局。 */
+    function validateKnowledgeBanks(banks){
+      let valid=true;
+      Object.entries(banks).forEach(([region,bank])=>{
+        const errors=[];
+        if(!Array.isArray(bank.keywords)||bank.keywords.length<8) errors.push('关键词至少8条');
+        if(!Array.isArray(bank.descriptions)||bank.descriptions.length<8) errors.push('描述线索至少8条');
+        if(!Array.isArray(bank.analysisNotes)||bank.analysisNotes.length<3) errors.push('解析保留信息至少3条');
+        if(!Array.isArray(bank.spyClues)||bank.spyClues.length<8) errors.push('卧底线索至少8条');
+        if(errors.length){ valid=false; console.error(`[区域线索池校验失败] ${region}：${errors.join('；')}`); }
+      });
+      if(!validateClueLeaks(banks,challengeComparisons)) valid=false;
+      if(!validateSpyExclusivity(banks,challengeComparisons)) valid=false;
+      if(!validateRoundTemplates(roundTemplates)) valid=false;
+      if(valid) console.info(`[区域线索池校验通过] 共 ${Object.keys(banks).length} 个区域。`);
+      return valid;
+    }
+    function validateRounds(items){
+      let valid=true;
+      items.forEach((round,i)=>{
+        const errors=[];
+        ['id','unit','region','mode','level','home','spy','source','explain'].forEach(key=>{ if(!round[key] || typeof round[key]!=='string') errors.push(`缺少有效字段 ${key}`); });
+        if(!Array.isArray(round.avoidTerms)) errors.push('avoidTerms 必须是数组');
+        const pairMode=round.level==='挑战题' && isManualAllowedPolarPair(round.home,round.spy)?'manual':'auto';
+        if(isPolarMixedPair(round.home,round.spy) && pairMode!=='manual') errors.push(`极地混配必须是人工白名单挑战题：${round.home}|${round.spy}`);
+        if(pairMode==='manual' && !challengeComparisons[`${round.home}|${round.spy}`]) errors.push(`人工极地挑战题缺少专用线索：${round.home}|${round.spy}`);
+        if(!isValidPair(round.home,round.spy,pairMode)) errors.push(`home/spy 配对层级不合法：${round.home}|${round.spy}`);
+        if(!Array.isArray(round.homeClues) || round.homeClues.length<5) errors.push('homeClues 至少需要 5 条');
+        if(!Array.isArray(round.spyClues) || round.spyClues.length<3) errors.push('spyClues 至少需要 3 条');
+        [['homeClues',round.homeClues],['spyClues',round.spyClues]].forEach(([poolName,pool])=>{
+          if(!Array.isArray(pool)) return;
+          pool.forEach((clue,clueIndex)=>{
+            if(!clue || typeof clue.text!=='string' || !clue.text.trim()) errors.push(`${poolName}[${clueIndex}] 缺少文字`);
+            if(!clue || !['keyword','short'].includes(clue.style)) errors.push(`${poolName}[${clueIndex}] 的 style 必须是 keyword 或 short`);
+            if(clue && clue.text){
+              const leaks=findLeakWords(clue.text,{region:round.region,home:round.home,spy:round.spy});
+              if(leaks.length) errors.push(`${poolName}[${clueIndex}] 出现泄题词：${[...new Set(leaks)].join('、')}`);
+              if(poolName==='spyClues' && !isAllowedSpyClueForPair(round.home,round.spy,clue)) errors.push(`${poolName}[${clueIndex}] 不够排他：${clue.text}`);
+              const limit=clue.style==='keyword'?12:22;
+              if(clue.text.length>limit) console.warn(`[题库线索偏长] ${round.id} ${poolName}[${clueIndex}]：${clue.text}`);
+            }
+          });
+        });
+        if(errors.length){ valid=false; console.error(`[题库校验失败] 第 ${i+1} 题（${round.id||'无 id'}）：${errors.join('；')}`,round); }
+      });
+      ['亚洲','欧非澳','美洲极地'].forEach(unit=>{
+        const count=items.filter(round=>round.unit===unit).length;
+        if(count<10) console.warn(`[专题题量不足] ${unit}：当前 ${count} 题，无法抽取 10 题。`);
+      });
+      const challengeRounds=items.filter(round=>round.level==='挑战题');
+      challengeRounds.forEach(round=>{
+        const homeTexts=new Set(round.homeClues.map(clue=>clue.text));
+        const overlaps=round.spyClues.filter(clue=>homeTexts.has(clue.text));
+        if(overlaps.length){
+          valid=false;
+          console.error(`[挑战题线索答案不唯一] ${round.id}：${overlaps.map(clue=>clue.text).join('；')}`);
+        }
+      });
+      if(valid) console.info(`[题库校验通过] 共 ${items.length} 题，结构完整。`);
+      return valid;
+    }
+
+    function createEntryCandidate(round,sessionState,relaxLevel=0){
+      const availableHomeClues=getCandidateClueSessionPool(round,'home',sessionState,relaxLevel);
+      const availableSpyClues=getCandidateClueSessionPool(round,'spy',sessionState,relaxLevel);
+      const selectedHome=[];
+      const keywordFirst=pickDistinctClue(availableHomeClues,selectedHome,'keyword');
+      if(keywordFirst) selectedHome.push(keywordFirst);
+      const shortSecond=pickDistinctClue(availableHomeClues,selectedHome,'short');
+      if(shortSecond) selectedHome.push(shortSecond);
+      while(selectedHome.length<3){
+        const nextClue=pickDistinctClue(availableHomeClues,selectedHome);
+        if(!nextClue || selectedHome.includes(nextClue)) break;
+        selectedHome.push(nextClue);
+      }
+      if(selectedHome.length<3) return null;
+      const homeDimensions=new Set(selectedHome.map(clue=>clue.dimension));
+      const spyClue=pickSpyClue(selectedHome,availableSpyClues);
+      if(!spyClue) return null;
+      const entries=spreadEntriesByDimension([
+        ...selectedHome.map(clue=>({...clue,type:'home'})),
+        {...spyClue,type:'spy'}
+      ]);
+      return {
+        entries,
+        repeatedTerms:hasRepeatedKeyTerms(entries),
+        duplicateTexts:hasDuplicateClueText(entries),
+        sessionTermOveruse:getSessionRiskyTermOveruse(entries,sessionState),
+        tooManySameDimension:homeDimensions.size<Math.min(3,selectedHome.length),
+        allSameSpyDimension:selectedHome.every(clue=>clue.dimension===spyClue.dimension)
+      };
+    }
+
+    function isStrongEntryCandidate(candidate,{allowSessionTermOveruse=false}={}){
+      if(!candidate) return false;
+      if(candidate.duplicateTexts.hasDuplicate || candidate.repeatedTerms.hasRisk) return false;
+      if(candidate.tooManySameDimension || candidate.allSameSpyDimension) return false;
+      if(candidate.sessionTermOveruse.length && !allowSessionTermOveruse) return false;
+      return true;
+    }
+
+    function warnEntryFallback(round,candidate){
+      if(!candidate) return;
+      if(candidate.duplicateTexts.hasDuplicate) console.warn(`[线索抽取回退] ${round.id} 出现重复线索：${candidate.duplicateTexts.duplicated.join('、')}`);
+      if(candidate.repeatedTerms.hasRisk) console.warn(`[线索抽取回退] ${round.id} 出现重复词：${candidate.repeatedTerms.repeated.join('、')}`);
+      if(candidate.sessionTermOveruse.length) console.warn(`[本轮线索词兜底] ${round.id} 继续使用高频词：${candidate.sessionTermOveruse.join('、')}`);
+    }
+
+    function buildUniqueSessionFallbackCandidate(round,sessionState){
+      const usedTexts=new Set(sessionState?sessionState.usedTexts:[]);
+      const homePoolSource=getCandidateClueSessionPool(round,'home',sessionState,0);
+      const spyPoolSource=getCandidateClueSessionPool(round,'spy',sessionState,0);
+      const homePool=uniqueCluesByText(homePoolSource,usedTexts).slice(0,3);
+      const spyPool=uniqueCluesByText(spyPoolSource,usedTexts);
+      if(homePool.length<3 || !spyPool.length) return null;
+      const spyClue=pickSpyClue(homePool,spyPool)||spyPool[0];
+      const entries=spreadEntriesByDimension([
+        ...homePool.map(clue=>({...clue,type:'home'})),
+        {...spyClue,type:'spy'}
+      ]);
+      return {
+        entries,
+        repeatedTerms:hasRepeatedKeyTerms(entries),
+        duplicateTexts:hasDuplicateClueText(entries),
+        sessionTermOveruse:getSessionRiskyTermOveruse(entries,sessionState),
+        tooManySameDimension:false,
+        allSameSpyDimension:false
+      };
+    }
+
+    function buildEntries(round,sessionState=createEmptyClueSessionState(),options={}){
+      let bestUnusedCandidate=null;
+      let relaxedCandidate=null;
+      for(let attempt=0;attempt<50;attempt++){
+        const relaxLevel=attempt<24?0:attempt<36?1:attempt<46?2:3;
+        const candidate=createEntryCandidate(round,sessionState,relaxLevel);
+        if(!candidate) continue;
+        if(relaxLevel===0 && !candidate.duplicateTexts.hasDuplicate) bestUnusedCandidate=candidate;
+        if(relaxLevel>0) relaxedCandidate=candidate;
+        if(!isStrongEntryCandidate(candidate,{allowSessionTermOveruse:relaxLevel>=2})) continue;
+        if(commitEntriesWithCombinationKey(round,candidate.entries,sessionState,{...options,allowRepeats:relaxLevel>0})) return candidate.entries;
+      }
+      if(bestUnusedCandidate){
+        warnEntryFallback(round,bestUnusedCandidate);
+        const arrangedFallback=spreadEntriesByDimension(bestUnusedCandidate.entries);
+        if(commitEntriesWithCombinationKey(round,arrangedFallback,sessionState,options)) return arrangedFallback;
+      }
+      const uniqueFallback=buildUniqueSessionFallbackCandidate(round,sessionState);
+      if(uniqueFallback){
+        warnEntryFallback(round,uniqueFallback);
+        if(commitEntriesWithCombinationKey(round,uniqueFallback.entries,sessionState,options)) return uniqueFallback.entries;
+      }
+      if(relaxedCandidate){
+        warnEntryFallback(round,relaxedCandidate);
+        const arrangedFallback=spreadEntriesByDimension(relaxedCandidate.entries);
+        if(commitEntriesWithCombinationKey(round,arrangedFallback,sessionState,{...options,allowRepeats:true})) return arrangedFallback;
+      }
+
+      const usedTexts=new Set();
+      const homeFallbackSource=pickCluesWithoutSessionRepeat(applyTemplateAvoidTerms(round,round.homeClues),round,'home',3,3);
+      const spyFallbackSource=pickCluesWithoutSessionRepeat(applyTemplateAvoidTerms(round,round.spyClues),round,'spy',3,1);
+      const homeFallback=uniqueCluesByText(homeFallbackSource,usedTexts).slice(0,3);
+      const safeSpyFallbackPool=filterSpyCluesForPair(round.home,round.spy,spyFallbackSource);
+      const spyFallback=uniqueCluesByText(safeSpyFallbackPool,usedTexts)[0]||shuffle(safeSpyFallbackPool)[0];
+      if(!spyFallback) return [];
+      const finalFallback=spreadEntriesByDimension([
+        ...homeFallback.map(clue=>({...clue,type:'home'})),
+        {...spyFallback,type:'spy'}
+      ]);
+      if(commitEntriesWithCombinationKey(round,finalFallback,sessionState,{...options,allowRepeats:true})) return finalFallback;
+      warnCombinationShortage(round,'连续 50 次未能生成本页未出现过的四线索组合。');
+      return null;
+    }
+
+    function formatTime(total){
+      const safe=Math.max(0,total);
+      return `${String(Math.floor(safe/60)).padStart(2,'0')}:${String(safe%60).padStart(2,'0')}`;
+    }
+    function clearTimer(){
+      if(timerInterval!==null){ clearInterval(timerInterval); timerInterval=null; }
+    }
+    function updateTimerDisplay(){
+      const display=$('#timerDisplay');
+      display.classList.remove('urgent','critical');
+      if(selectedTimer==='none'){ display.hidden=true; return; }
+      display.hidden=false;
+      const seconds=selectedTimer==='up'?elapsedSeconds:remainingSeconds;
+      display.textContent=formatTime(seconds);
+      if(selectedTimer==='down' && remainingSeconds<=10) display.classList.add('critical');
+      else if(selectedTimer==='down' && remainingSeconds<=60) display.classList.add('urgent');
+    }
+    function startTimer(){
+      clearTimer(); elapsedSeconds=0; remainingSeconds=300; timedOut=false; updateTimerDisplay();
+      if(selectedTimer==='none') return;
+      timerInterval=setInterval(()=>{
+        if(selectedTimer==='up') elapsedSeconds++;
+        else remainingSeconds--;
+        updateTimerDisplay();
+        if(selectedTimer==='down' && remainingSeconds>0 && remainingSeconds<=10) playSound('tick');
+        if(selectedTimer==='down' && remainingSeconds<=0){ timedOut=true; finish('timeout'); }
+      },1000);
+    }
+
+    function loadMistakeBank(){
+      try { return new Set(JSON.parse(localStorage.getItem('geoSpyMistakes')||'[]')); }
+      catch(error){ console.warn('[错题记录] 读取失败，已使用空记录。',error); return new Set(); }
+    }
+    function loadMistakeRoundStore(){
+      try { return JSON.parse(localStorage.getItem('geoSpyMistakeRounds')||'{}'); }
+      catch(error){ console.warn('[错题题面] 读取失败，已使用空记录。',error); return {}; }
+    }
+    function saveMistakeBank(){
+      try { localStorage.setItem('geoSpyMistakes',JSON.stringify([...mistakeBank])); }
+      catch(error){ console.warn('[错题记录] 无法保存到本机。',error); }
+    }
+    function saveMistakeRoundStore(){
+      try { localStorage.setItem('geoSpyMistakeRounds',JSON.stringify(mistakeRoundStore)); }
+      catch(error){ console.warn('[错题题面] 无法保存到本机。',error); }
+    }
+    function cloneRound(round){
+      return {
+        ...round,
+        avoidTerms:[...(round.avoidTerms||[])],
+        homeClues:(round.homeClues||[]).map(clue=>({...clue})),
+        spyClues:(round.spyClues||[]).map(clue=>({...clue}))
+      };
+    }
+    function getRoundById(id){
+      if(roundRegistry.has(id)) return cloneRound(roundRegistry.get(id));
+      if(mistakeRoundStore[id]) return cloneRound(mistakeRoundStore[id]);
+      return null;
+    }
+    function getWrongRoundPool(){
+      return [...mistakeBank].map(getRoundById).filter(round=>{
+        if(!round) return false;
+        const pairMode=round.level==='挑战题' && isManualAllowedPolarPair(round.home,round.spy)?'manual':'auto';
+        return isValidPair(round.home,round.spy,pairMode);
+      });
+    }
+    function getPool(mode=selectedMode){
+      if(mode==='wrong') return getWrongRoundPool();
+      return buildRoundSetForMode(mode,getModeRoundCount(mode));
+    }
+    function updateStartButton(){
+      const count=getModeRoundCount(selectedMode);
+      if(!bankIsValid){
+        $('#startBtn').textContent='题库数据异常，请检查控制台';
+        $('#startBtn').disabled=true;
+        return;
+      }
+      $('#startBtn').textContent=count?`开始挑战 · 本轮 ${count} 题`:'暂无错题可练';
+      $('#startBtn').disabled=count===0;
+      $('#wrongModeBtn').disabled=getWrongRoundPool().length===0;
+    }
+    function chooseMode(mode,withSound=true){
+      if(mode==='wrong' && getWrongRoundPool().length===0) return;
+      if(withSound) playInterfaceClick();
+      selectedMode=mode;
+      document.querySelectorAll('.mode-btn').forEach(button=>button.classList.toggle('active',button.dataset.mode===mode));
+      updateStartButton();
+    }
+    function chooseTimer(mode){
+      playInterfaceClick();
+      selectedTimer=mode;
+      document.querySelectorAll('.timer-btn').forEach(button=>button.classList.toggle('active',button.dataset.timer===mode));
+    }
+
+    function startGame(mode=selectedMode, customIds=null){
+      let pool=customIds?customIds.map(getRoundById).filter(Boolean):buildRoundSetForMode(mode,10);
+      if(!pool.length && mode==='wrong'){
+        mode='all'; selectedMode='all'; chooseMode('all',false); pool=getPool('all');
+      }
+      if(!pool.length) return;
+      playInterfaceClick();
+      clearTimer(); activeMode=mode; order=(customIds||mode==='wrong')?shuffle(pool).slice(0,10):pool.slice(0,10); index=0; score=0; wrongRounds=[]; answeredCount=0; clueSessionState=createEmptyClueSessionState();
+      $('#startView').classList.remove('active'); $('#finishView').classList.remove('active'); $('#playView').classList.add('active');
+      renderRound();
+      if($('#playView').classList.contains('active')) startTimer();
+    }
+    function getReplacementRoundPool(mode,currentRound){
+      const source=mode==='wrong'?getWrongRoundPool():getTemplatePoolForMode(mode);
+      return shuffle(source.map(cloneRound)).filter(round=>round.id!==currentRound.id);
+    }
+    function prepareCurrentRoundForRender(){
+      const original=order[index];
+      const candidates=[original,...getReplacementRoundPool(activeMode,original)];
+      const triedIds=new Set();
+      for(const candidate of candidates){
+        if(triedIds.has(candidate.id)) continue;
+        triedIds.add(candidate.id);
+        const entries=buildEntries(candidate,clueSessionState);
+        if(entries && entries.length===4 && entries.filter(entry=>entry.type==='spy').length===1){
+          candidate.entries=entries;
+          order[index]=candidate;
+          if(candidate.id!==original.id) warnCombinationShortage(original,`当前模板无法生成新组合，已切换到 ${candidate.id}。`);
+          return candidate;
+        }
+        warnCombinationShortage(candidate,'无法生成本页未出现过的四线索组合，尝试切换模板。');
+      }
+      warnCombinationShortage(original,'当前模式题库组合容量不足，已启用重复兜底以避免课堂页面空白。');
+      const fallback=cloneRound(original);
+      const fallbackEntries=buildEntries(fallback,clueSessionState,{allowUsedCombination:true});
+      if(fallbackEntries && fallbackEntries.length===4 && fallbackEntries.filter(entry=>entry.type==='spy').length===1){
+        fallback.entries=fallbackEntries;
+        order[index]=fallback;
+        return fallback;
+      }
+      return null;
+    }
+
+    function renderRound(){
+      selected=null; answered=false; current=prepareCurrentRoundForRender();
+      if(!current){ finish('empty'); return; }
+      $('#roundStat').textContent=`${index+1}/${order.length}`; $('#scoreStat').textContent=score;
+      $('#roundBadge').textContent=`第 ${index+1} / ${order.length} 题`; $('#progressBar').style.width=`${((index+1)/order.length)*100}%`;
+      let modeLabel=current.displayUnit||current.unit;
+      if(activeMode==='all') modeLabel='全册随机';
+      else if(activeMode==='wrong') modeLabel='错题重练';
+      $('#difficulty').textContent=`${current.level} · ${modeLabel}`; $('#tip').textContent='先观察它们的共同点，再找破绽。';
+      $('#result').className='result'; $('#result').innerHTML='';
+      $('#actionBtn').disabled=true; $('#actionBtn').textContent='锁定卧底';
+      $('#cards').innerHTML=current.entries.map((entry,i)=>{
+        const revealName=entry.type==='spy'?getDisplaySpy(current):getDisplayHome(current);
+        return `<button class="clue" data-i="${i}"><span class="letter">${letters[i]}</span><span class="clue-name">${revealName}</span><span class="clue-body"><span class="kind-tag-slot" aria-hidden="true"></span><span class="clue-text">${entry.text}</span></span><i class="tape"></i></button>`;
+      }).join('');
+      document.querySelectorAll('.clue').forEach(button=>button.addEventListener('click',()=>selectCard(Number(button.dataset.i))));
+    }
+
+    function selectCard(i){
+      if(answered) return;
+      playSound('select');
+      selected=i;
+      document.querySelectorAll('.clue').forEach((card,n)=>card.classList.toggle('selected',n===i));
+      $('#actionBtn').disabled=false; $('#actionBtn').textContent=`锁定 ${letters[i]}`;
+      $('#tip').textContent=`已选择 ${letters[i]}，确定后将揭晓答案。`;
+    }
+
+    function submit(){
+      if(answered){
+        playInterfaceClick();
+        index++;
+        if(index>=order.length) finish(); else renderRound();
+        return;
+      }
+      if(selected===null) return;
+      answered=true; answeredCount++;
+      const right=current.entries.findIndex(entry=>entry.type==='spy');
+      const good=selected===right;
+      playSound(good?'correct':'wrong');
+      if(good){
+        score+=10;
+        if(activeMode==='wrong'){
+          mistakeBank.delete(current.id);
+          delete mistakeRoundStore[current.id];
+        }
+      } else {
+        const homeLabel=getDisplayHome(current);
+        const spyLabel=getDisplaySpy(current);
+        mistakeBank.add(current.id);
+        mistakeRoundStore[current.id]=cloneRound({
+          ...current,
+          entries:undefined,
+          shownClues:undefined,
+          correctClue:undefined,
+          selectedClue:undefined
+        });
+        wrongRounds.push({
+          id:current.id,unit:current.unit,region:current.region,home:homeLabel,spy:spyLabel,
+          correctClue:{...current.entries[right]},selectedClue:{...current.entries[selected]},
+          shownClues:current.entries.map(entry=>({...entry})),source:current.source,explain:current.explain,displayUnit:current.displayUnit
+        });
+      }
+      saveMistakeBank(); saveMistakeRoundStore();
+      document.querySelectorAll('.clue').forEach((card,n)=>{
+        card.disabled=true;
+        card.classList.add('revealed');
+        if(n===right){ card.classList.add('correct'); card.insertAdjacentHTML('beforeend','<span class="answer-tag spy">卧底</span>'); }
+        if(!good && n===selected){ card.classList.add('wrong'); card.insertAdjacentHTML('beforeend','<span class="answer-tag mine">你的选择</span>'); }
+      });
+      $('#scoreStat').textContent=score; $('#tip').textContent=good?'漂亮！你抓住了关键差异。':'别急，解析就是下一次的线索。';
+      $('#result').className=`result show ${good?'good':'bad'}`;
+      $('#result').innerHTML=`<div class="result-icon">${good?'✓':'!'}</div><div><h2>${good?'卧底已被识破！':'卧底另有其人'}</h2><p><b>${getDisplayHome(current)}</b>是三条共同线索的对象；卧底线索来自<b>${getDisplaySpy(current)}</b>。</p><p>${current.explain}</p><p class="source">教材依据：${current.source}</p></div>`;
+      $('#actionBtn').textContent=index===order.length-1?'查看本轮成绩':'下一题 →'; $('#actionBtn').disabled=false;
+    }
+
+    function finish(reason='complete'){
+      if($('#finishView').classList.contains('active')) return;
+      clearTimer();
+      logClueSessionStats(clueSessionState);
+      $('#playView').classList.remove('active'); $('#finishView').classList.add('active'); $('#roundStat').textContent='完成';
+      const correct=score/10, unanswered=Math.max(0,order.length-answeredCount), rate=correct/order.length;
+      const allCorrect=correct===order.length && wrongRounds.length===0 && unanswered===0;
+      playSound(allCorrect?'perfect':'finish');
+      $('#finalScore').textContent=`${correct}/${order.length}`;
+      $('#finalTitle').textContent=rate>=.9?'地理侦探，名不虚传！':rate>=.7?'区域特征掌握得很稳！':rate>=.5?'线索感已经有了！':'再翻翻教材，下一轮会更准！';
+      const places=[...new Set(wrongRounds.map(item=>item.region))];
+      const timeoutText=reason==='timeout'?'时间到，本轮挑战结束。':'';
+      const reviewText=wrongRounds.length?`错题涉及区域：${places.join('、')}。展开下方卡片可集中辨析。`:unanswered?'未完成的题目不计入错题记录。':'本轮全部答对！国家与地区的特征网络已经很清晰。';
+      $('#finalText').textContent=`${timeoutText}${reviewText}`;
+      const timeBox=$('#finishTime');
+      timeBox.hidden=false;
+      if(selectedTimer==='none') timeBox.textContent='计时状态：不限时';
+      else timeBox.textContent=selectedTimer==='up'?`本轮用时：${formatTime(elapsedSeconds)}`:(timedOut?'时间到，本轮挑战结束':`5分钟挑战 · 剩余：${formatTime(remainingSeconds)}`);
+      $('#finishSummary').innerHTML=`<div class="summary-chip"><b>${correct}</b><span>答对</span></div><div class="summary-chip"><b>${wrongRounds.length}</b><span>答错</span></div>${unanswered?`<div class="summary-chip"><b>${unanswered}</b><span>未答</span></div>`:''}<div class="summary-chip"><b>${score}</b><span>得分</span></div>`;
+      $('#wrongBox').innerHTML=wrongRounds.length?`<h2>查看错题解析</h2><div class="wrong-list">${wrongRounds.map((item,i)=>`<details class="wrong-item" ${i===0?'open':''}><summary>${i+1}. ${item.region} · ${item.home} × ${item.spy}</summary><p><b>所属模式：</b>${item.displayUnit||item.unit}　<b>题目区域：</b>${item.region}</p><p><b>共同对象：</b>${item.home}　<b>卧底对象：</b>${item.spy}</p><p><b>本轮四条线索：</b>${item.shownClues.map(clue=>clue.text).join('；')}</p><p><b>正确卧底线索：</b>${item.correctClue.text}</p><p><b>你的误选：</b>${item.selectedClue.text}</p><p><b>辨析：</b>${item.explain}</p><p class="source"><b>教材依据：</b>${item.source}</p></details>`).join('')}</div>`:'<div class="wrong-item" style="border-left-color:var(--mint)">没有已作答错题，保持得不错！</div>';
+      $('#retryWrongBtn').disabled=wrongRounds.length===0;
+      updateStartButton();
+    }
+
+    function showHome(withSound=true){
+      if(withSound) playInterfaceClick();
+      clearTimer(); timedOut=false; $('#timerDisplay').hidden=true;
+      $('#playView').classList.remove('active'); $('#finishView').classList.remove('active'); $('#startView').classList.add('active');
+      if(selectedMode==='wrong' && getWrongRoundPool().length===0) chooseMode('all',false);
+      $('#roundStat').textContent='—'; $('#scoreStat').textContent='0'; updateStartButton();
+    }
+    function showBankChooser(){
+      showHome();
+      const wrap=$('.mode-wrap'), activeButton=$('.mode-btn.active');
+      wrap.classList.remove('attention');
+      setTimeout(()=>{
+        wrap.classList.add('attention');
+        activeButton.focus();
+        setTimeout(()=>wrap.classList.remove('attention'),2400);
+      },0);
+    }
+
+    bankIsValid=validateKnowledgeBanks(knowledgeBanks) && validateRounds(rounds);
+    updateStartButton(); updateSoundToggle(); preloadUploadedSounds();
+    document.addEventListener('pointerdown',event=>{
+      if(!soundEnabled || !shouldPlayEarlyClick(event.target)) return;
+      earlyClickAt=performance.now();
+      playSound('click');
+    },{passive:true});
+    document.querySelectorAll('.mode-btn').forEach(button=>button.addEventListener('click',()=>chooseMode(button.dataset.mode)));
+    document.querySelectorAll('.timer-btn').forEach(button=>button.addEventListener('click',()=>chooseTimer(button.dataset.timer)));
+    $('#startBtn').addEventListener('click',()=>startGame());
+    $('#restartBtn').addEventListener('click',()=>startGame(selectedMode));
+    $('#retryWrongBtn').addEventListener('click',()=>startGame('wrong',wrongRounds.map(item=>item.id)));
+    $('#homeBtn').addEventListener('click',showHome);
+    $('#playHomeBtn').addEventListener('click',showHome);
+    $('#switchBankBtn').addEventListener('click',showBankChooser);
+    $('#restartRoundBtn').addEventListener('click',()=>startGame(activeMode));
+    $('#actionBtn').addEventListener('click',submit);
+    $('#soundToggle').addEventListener('click',toggleSound);
+    $('#projectorToggle').addEventListener('change',event=>{
+      playInterfaceClick();
+      document.body.classList.toggle('projector',event.target.checked);
+    });
+  </script>
+</body>
+</html>
